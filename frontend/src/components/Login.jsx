@@ -41,7 +41,6 @@ export default function Login({ onToggle }) {
 
     try {
       const res = await api.post("/login", data);
-
       console.log(res.data);
 
       // cookie already stored automatically

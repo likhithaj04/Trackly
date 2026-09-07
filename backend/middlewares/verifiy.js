@@ -2,6 +2,8 @@ const jwt = require("jsonwebtoken");
 
 const verifyToken = async (req, res, next) => {
   try {
+    console.log("Middleware hit");
+    
     const token = req.cookies.token;
      
     if (!token) {

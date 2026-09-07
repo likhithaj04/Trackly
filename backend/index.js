@@ -14,8 +14,14 @@ const jobdataRouter = require('./route/jobdata');
 app.use(express.json());
 app.use(cookieParser());
 
+
+const allowedOrigin=[
+    'https://trackly-alpha-silk.vercel.app',
+    // 'http://localhost:5173'
+]
+
 app.use(cors({
-    origin: 'https://trackly-alpha-silk.vercel.app',
+    origin: allowedOrigin,
     credentials: true
 }));
 

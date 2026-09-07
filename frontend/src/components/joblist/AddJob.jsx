@@ -25,7 +25,7 @@ function AddJob() {
       toast.success('Job added')
     } catch (err) {
       console.error(err);
-      toast.error('unable to add job, make sure you are logged in')
+      toast.error('unable to add job')
     } finally {
       setLoading(false);
     }

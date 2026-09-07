@@ -21,12 +21,6 @@ const userSchema=new mongoose.Schema({
         type:String,
         required:true
     },
-    isverified:{
-        type:Boolean,
-        default:false
-    },
-    verifytoken:String,
-    verifyexpiry:Date
 },
 {
     strict:true

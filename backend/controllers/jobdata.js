@@ -8,6 +8,9 @@ const { cloudinary } = require('../cloudconfig'); // adjust path if needed
 const job = require('../model/jobSchema');
 const ReportCache=require('../model/reportCache')
 const crypto = require('crypto');
+const Groq = require("groq-sdk");
+
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 module.exports.addJobData = async (req, res) => {
   const { company, role, summary } = req.body;
@@ -27,9 +30,9 @@ module.exports.addJobData = async (req, res) => {
   // Run AI call and Cloudinary upload in parallel
   const [outreach, uploadResult] = await Promise.all([
 
-    // AI call — unchanged
-    axios.post(process.env.AI_URL, {
-      model: "llama-3.1-8b-instant",
+    // AI call — now via groq-sdk
+    groq.chat.completions.create({
+      model: "openai/gpt-oss-20b",
       messages: [
         { role: "system", content: "You write concise, personalized job outreach messages." },
         {
@@ -59,14 +62,9 @@ Strict Rules:
 
 Output:
 Only return the final outreach message. No explanations.
-`  
+`
         }
       ]
-    }, {
-      headers: {
-        Authorization: `Bearer ${process.env.AI_API_KEY}`,
-        "Content-Type": "application/json"
-      }
     }),
 
     // Cloudinary upload — using hash as public_id prevents duplicate uploads
@@ -76,8 +74,8 @@ Only return the final outreach message. No explanations.
           folder: 'TRACKLY',
           resource_type: 'raw',
           format: 'pdf',
-          public_id: fileHash,        
-          overwrite: false,           
+          public_id: fileHash,
+          overwrite: false,
         },
         (error, result) => error ? reject(error) : resolve(result)
       );
@@ -85,7 +83,7 @@ Only return the final outreach message. No explanations.
     })
   ]);
 
-  const message = outreach.data.choices[0].message.content;
+  const message = outreach.choices[0].message.content;
   const resumeUrl = uploadResult.secure_url;
 
   const job = new Job({
@@ -138,9 +136,8 @@ function hashJobs(jobs) {
     .update(JSON.stringify(stable))
     .digest('hex');
 }
-
 module.exports.report = async (req, res) => {
-  
+
   const jobs = await Job.find({ user: req.user.id });
 
   if (!jobs || jobs.length === 0) {
@@ -171,11 +168,13 @@ module.exports.report = async (req, res) => {
     interviewDate: job.statusDate,
   }));
 
-  const response = await axios.post(process.env.AI_URL, {
-    model: 'llama-3.1-8b-instant',
+  const response = await groq.chat.completions.create({
+    model: 'openai/gpt-oss-20b',
     messages: [
       { role: 'system', content: 'You are a helpful career assistant.' },
-      { role: 'user', content:`You are an intelligent career tracking assistant.
+      {
+        role: 'user',
+        content: `You are an intelligent career tracking assistant.
 
 Analyze the following user job application data and generate a professional weekly report.
 
@@ -200,31 +199,22 @@ Return response in markdown format.
 Job Data:
 ${JSON.stringify(cleanedJobs, null, 2)}
 `
-}
+      }
     ],
     temperature: 0.7,
-  }, {
-    headers: {
-      Authorization: `Bearer ${process.env.AI_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
   });
 
-  const report = response.data.choices[0].message.content;
+  const report = response.choices[0].message.content;
 
   // Upsert cache
   await ReportCache.findOneAndUpdate(
     { user: req.user.id },
     { report, jobsHash: currentHash, generatedAt: new Date() },
-    { upsert: true, new: true },
-     {
-        returnDocument: "after",
-      }
+    { upsert: true, new: true }
   );
 
   res.json({ success: true, report, fromCache: false });
 };
-
 
 
 

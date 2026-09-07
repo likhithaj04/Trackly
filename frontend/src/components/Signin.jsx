@@ -47,7 +47,7 @@ function Signin({onToggle}) {
       // cookie already stored automatically
       login(res.data.user);
 
-      alert("Check your mail for verification");
+      // alert("Check your mail for verification");
 
       navigate("/app/addjob");
     } catch (err) {

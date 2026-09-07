@@ -52,6 +52,7 @@ export default function AuthProvider({ children }) {
       );
 
       setUser(null);
+
     } catch (err) {
       console.log(err);
     }
