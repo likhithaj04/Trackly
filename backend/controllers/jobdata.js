@@ -13,6 +13,8 @@ const Groq = require("groq-sdk");
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 module.exports.addJobData = async (req, res) => {
+  console.log("Reached add job route");
+  
   const { company, role, summary } = req.body;
 
   if (!req.file) return res.status(400).send("No file attached");
@@ -100,6 +102,8 @@ Only return the final outreach message. No explanations.
 //add job
 
 module.exports.jobs = async (req, res) => {
+  console.log("all job route");
+  
   if (!req.user) {
     return res.status(401).send({
       success: false,
@@ -284,3 +288,14 @@ module.exports.stats = async (req, res) => {
   statsCache.set(userId, { data: stats, expiresAt: Date.now() + STATS_TTL });
   res.json(stats);
 };
+
+
+module.exports.interview=async(req,res)=>{
+  const jobs = await Job.find({
+    status: "Interview"
+  }).sort({ updatedAt: -1 });
+
+  console.log(jobs);
+  
+
+}

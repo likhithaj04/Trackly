@@ -13,6 +13,7 @@ import { JobProvider } from './components/Auth/JobContext'
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Interview from './components/joblist/Interview'
 
 function App() {
 
@@ -28,6 +29,7 @@ function App() {
 <Route path='jobs' element={<Joblist/>}/>
 <Route path='reminder' element={<Reminder/>}/>
 <Route path='report' element={<Report/>}/>
+<Route path='interview' element={<Interview/>}/>
 <Route path='dashboard' element={<Dashboard/>}/>
       </Route>
             <Route path='/login' element={<Home/>}></Route>

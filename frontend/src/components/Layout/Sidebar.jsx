@@ -6,8 +6,9 @@ export default function Sidebar() {
     { path: "/app/jobs", label: "Job List" },
     { path: "/app/reminder", label: "Reminder" },
     { path: "/app/report", label: "Weekly Report" },
-    {path:"/app/addjob",label:"Add Job"}
-    
+    {path:"/app/addjob",label:"Add Job"},
+    {path:"/app/interview",label:"Interview"}
+
 
   ];
 
