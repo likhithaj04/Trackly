@@ -13,5 +13,6 @@ router.get("/alljob",verifyToken,wrapAsync(jobdataController.jobs))
 router.patch('/jobstatus/:id',wrapAsync(jobdataController.editstatus))
 router.get('/report',verifyToken,wrapAsync(jobdataController.report))
 router.get('/stats',verifyToken,wrapAsync(jobdataController.stats))
+router.get('/interview',verifyToken,wrapAsync(jobdataController.interview))
 
 module.exports = router;

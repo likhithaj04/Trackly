@@ -291,11 +291,20 @@ module.exports.stats = async (req, res) => {
 
 
 module.exports.interview=async(req,res)=>{
-  const jobs = await Job.find({
-    status: "Interview"
-  }).sort({ updatedAt: -1 });
+try{
+    const jobs = await Job.find(
+      { 
+        user: req.user.id,
+        status:"interview",
+        statusDate:{$gt:new Date()},
+      });
+      
+// console.log(jobs);
+    
+   res.send(jobs)
 
-  console.log(jobs);
-  
-
+    }
+    catch(err){
+      res.send(err)
+    }
 }
