@@ -15,6 +15,13 @@ export default function Interview() {
 
   }, [])
 
+  const handleInsights=(job)=>{
+    console.log("clicked");
+    
+  console.log("to send bckend",job);
+  
+  }
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm text-left">
@@ -66,20 +73,10 @@ export default function Interview() {
                 </td>
 
                 <td className="px-6 py-4 text-gray-600 ">
-                  <button className="text-indigo-600 hover:bg-slate-200 hover:cursor-pointer hover:font-bold border rounded-xl p-2"
+                  <button className="text-indigo-600 hover:bg-slate-200 hover:cursor-pointer hover:font-bold border rounded-xl p-2" onClick={()=>handleInsights (job)}
                   >get insights</button>
                 </td>
 
-                {/* <td className="px-6 py-4">
-                         <button
-                           onClick={() => setSelectedResume(
-                             `https://docs.google.com/gview?url=${encodeURIComponent(job.resumeUrl + "?inline=true")}&embedded=true`
-                           )}
-                           className="text-indigo-600 hover:text-indigo-800"
-                         >
-                           <FaFileAlt size={18} /> 
-                         </button>
-                       </td> */}
               </tr>
             );
           })}

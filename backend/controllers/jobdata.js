@@ -308,3 +308,12 @@ try{
       res.send(err)
     }
 }
+
+module.exports.insights=async(req,res)=>{
+  try{
+     
+  }catch(err){
+    console.log(err);
+    
+  }
+}
