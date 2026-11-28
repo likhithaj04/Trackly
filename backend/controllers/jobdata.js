@@ -311,6 +311,83 @@ try{
 
 module.exports.insights=async(req,res)=>{
   try{
+    
+    const {company,role,summary}= req.body;
+    const response = await groq.chat.completions.create({
+  model: 'openai/gpt-oss-20b',
+  messages: [
+    {
+      role: 'system',
+      content: `You are an expert technical interviewer and career coach.
+      You help job candidates prepare for company-specific job interviews.
+      Your recommendations must be practical, relevant to the given job description,
+      and tailored to the role and company.`
+    },
+    {
+      role: 'user',
+      content: `
+      Analyze the following job opportunity and create a personalized interview preparation guide.
+
+      Company: ${company}
+      Role: ${role}
+      Job Description: ${summary}
+
+      Generate the following sections:
+
+      1. **Company Overview**
+         - Briefly explain what the company does.
+         - Mention relevant products, services, or industry.
+         - If you don't have reliable information, clearly state that.
+
+      2. **Role Analysis**
+         - Explain what this role involves.
+         - Identify the key responsibilities.
+         - Identify the most important technical skills required.
+
+      3. **Technical Interview Preparation**
+         - Generate 10 likely technical interview questions based on the job description.
+         - Include conceptual and practical questions.
+         - Provide concise but clear answers to each question.
+         - Prioritize the technologies and skills explicitly mentioned in the JD.
+
+      4. **Practical Coding Questions**
+         - Suggest 5 coding or problem-solving questions relevant to the role.
+         - Include the topic or concept being tested.
+
+      5. **Project-Based Questions**
+         - Suggest 5 questions an interviewer might ask about projects relevant to this role.
+         - Include questions about technical decisions, challenges, and implementation.
+
+      6. **HR and Behavioral Questions**
+         - Generate 5 relevant HR questions.
+         - Include guidance on how to structure strong answers.
+
+      7. **Important Topics to Revise**
+         - List the most important concepts and technologies to revise.
+         - Prioritize them as High, Medium, or Low.
+
+      8. **Preparation Strategy**
+         - Provide a practical preparation checklist.
+         - Suggest what to study first based on the JD.
+
+      Important instructions:
+      - Avoid generic interview questions wherever possible.
+      - Do not invent company-specific interview experiences or claim questions are guaranteed to be asked.
+      - Distinguish between JD-based predictions and verified company information.
+      - Keep answers beginner-friendly but technically accurate.
+      - Use Markdown formatting.
+      - Make the output structured, concise, and easy to navigate.
+      `
+    }
+  ],
+  temperature: 0.7,
+});
+
+  const report = response.choices[0].message.content;
+
+
+  console.log(report);
+  
      
   }catch(err){
     console.log(err);

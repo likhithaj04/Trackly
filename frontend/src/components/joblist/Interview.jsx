@@ -15,10 +15,17 @@ export default function Interview() {
 
   }, [])
 
-  const handleInsights=(job)=>{
-    console.log("clicked");
-    
-  console.log("to send bckend",job);
+  const handleInsights=async(job)=>{
+    try{
+      const {company,role,summary}=job
+    const res=await api.post("/job/insight",{
+      company,role,summary
+    })
+  console.log("sent data");
+    }catch(err){
+      console.log(err);
+      
+    }
   
   }
 
