@@ -89,7 +89,7 @@ function AddJob() {
               onInput={handleInput}
               rows={3}
               placeholder="Paste the job description..."
-              className={`${inputClass} min-h-[88px] resize-none overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+              className={`${inputClass} min-h-22 resize-none overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
             />
           </div>
 
