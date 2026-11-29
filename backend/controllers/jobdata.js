@@ -27,47 +27,47 @@ module.exports.addJobData = async (req, res) => {
     .update(req.file.buffer)
     .digest('hex');
 
-  // Run AI call and Cloudinary upload in parallel
-  const [outreach, uploadResult] = await Promise.all([
+//   // Run AI call and Cloudinary upload in parallel
+  const [uploadResult] = await Promise.all([
 
-    // AI call — now via groq-sdk
-    groq.chat.completions.create({
-      model: "openai/gpt-oss-20b",
-      messages: [
-        { role: "system", content: "You write concise, personalized job outreach messages." },
-        {
-          role: "user",
-          content: `
-You must ONLY use information explicitly found in the resume below.
+//     // AI call — now via groq-sdk
+//     groq.chat.completions.create({
+//       model: "openai/gpt-oss-20b",
+//       messages: [
+//         { role: "system", content: "You write concise, personalized job outreach messages." },
+//         {
+//           role: "user",
+//           content: `
+// You must ONLY use information explicitly found in the resume below.
 
-Task:
-1. Extract 1–2 real skills or projects mentioned in the resume.
-2. Use ONLY those extracted details to write a short outreach message.
+// Task:
+// 1. Extract 1–2 real skills or projects mentioned in the resume.
+// 2. Use ONLY those extracted details to write a short outreach message.
 
-Resume:
-${resumeText}
+// Resume:
+// ${resumeText}
 
-Job Details:
-Company: ${company}
-Role:${role}
-Summary: ${summary}
+// Job Details:
+// Company: ${company}
+// Role:${role}
+// Summary: ${summary}
 
-Strict Rules:
-- DO NOT assume or invent skills (e.g., MERN, React) unless they appear in the resume
-- DO NOT use generic praise (e.g., "impressive background", "strong profile")
-- DO NOT repeat the full resume
-- Use exactly 1–2 specific skills or projects from the resume
-- Keep it under 80 words
-- Make it sound natural and human
+// Strict Rules:
+// - DO NOT assume or invent skills (e.g., MERN, React) unless they appear in the resume
+// - DO NOT use generic praise (e.g., "impressive background", "strong profile")
+// - DO NOT repeat the full resume
+// - Use exactly 1–2 specific skills or projects from the resume
+// - Keep it under 80 words
+// - Make it sound natural and human
 
-Output:
-Only return the final outreach message. No explanations.
-`
-        }
-      ]
-    }),
+// Output:
+// Only return the final outreach message. No explanations.
+// `
+//         }
+//       ]
+//     }),
 
-    // Cloudinary upload — using hash as public_id prevents duplicate uploads
+//     // Cloudinary upload — using hash as public_id prevents duplicate uploads
     new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
         {
@@ -83,18 +83,18 @@ Only return the final outreach message. No explanations.
     })
   ]);
 
-  const message = outreach.choices[0].message.content;
+//   const message = outreach.choices[0].message.content;
   const resumeUrl = uploadResult.secure_url;
 
   const job = new Job({
     company, role, summary,
-    outreachmsg: message,
+    // outreachmsg: message,
     resumeUrl,
     user: req.user.id
   });
   await job.save();
 
-  res.send({ success: true, outreachmsg: message, resumeUrl });
+  res.send({ success: true});
 };
 
 //add job

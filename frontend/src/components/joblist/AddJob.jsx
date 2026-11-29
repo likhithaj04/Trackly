@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 function AddJob() {
   const textareaRef = useRef(null);
   const [loading, setLoading] = useState(false);
-  const [outreach, setOutreach] = useState("");
+  // const [outreach, setOutreach] = useState("");
 
   const handleInput = () => {
     const el = textareaRef.current;
@@ -18,10 +18,10 @@ function AddJob() {
     setLoading(true);
     try {
       const formData = new FormData(e.target);
-      const res = await api.post("/job/jobdata", formData, {
+     await api.post("/job/jobdata", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       });
-      setOutreach(res.data.outreachmsg);
+      // setOutreach(res.data.outreachmsg);
       toast.success('Job added')
     } catch (err) {
       console.error(err);
@@ -88,18 +88,14 @@ function AddJob() {
             disabled={loading}
             className="bg-black text-white py-2 rounded"
           >
-            {loading ? "Generating..." : "Generate Outreach"}
+            Add Job
           </button>
 
         </form>
 
-        {/* Outreach box is INSIDE the card div, but OUTSIDE the form */}
-        {outreach && (
-          <div className="mt-6 p-4 bg-white border rounded shadow">
-            <h3 className="font-semibold mb-2">Generated Outreach</h3>
-            <p className="text-blue-700">{outreach}</p>
-          </div>
-        )}
+        
+         
+     
 
       </div>
     </div>
