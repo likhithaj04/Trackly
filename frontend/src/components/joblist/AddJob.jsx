@@ -1,11 +1,16 @@
 import { useRef, useState } from "react";
-import api from '../../utils/api'
+import api from "../../utils/api";
 import { toast } from "react-toastify";
+
+const inputClass =
+  "w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 " +
+  "placeholder:text-gray-400 transition " +
+  "focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900/15";
 
 function AddJob() {
   const textareaRef = useRef(null);
   const [loading, setLoading] = useState(false);
-  // const [outreach, setOutreach] = useState("");
+  const [fileName, setFileName] = useState("");
 
   const handleInput = () => {
     const el = textareaRef.current;
@@ -15,88 +20,112 @@ function AddJob() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    const form = e.currentTarget;
     setLoading(true);
     try {
-      const formData = new FormData(e.target);
-     await api.post("/job/jobdata", formData, {
-        headers: { "Content-Type": "multipart/form-data" }
+      const formData = new FormData(form);
+      await api.post("/job/jobdata", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
       });
-      // setOutreach(res.data.outreachmsg);
-      toast.success('Job added')
+      toast.success("Job added");
+      form.reset();
+      setFileName("");
+      if (textareaRef.current) textareaRef.current.style.height = "auto";
     } catch (err) {
       console.error(err);
-      toast.error('unable to add job')
+      toast.error("Unable to add job");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-lavender2 px-4">
-
-      <div className="w-full md:w-170 p-2 md:p-25 bg-rose2 rounded-xl shadow-lg border border-gray-300">
-
-        <h2 className="text-xl font-semibold mb-6 text-center">
-          Add Job Details
+    <div className="flex h-screen overflow-y-auto bg-lavender2  [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="m-auto w-full max-w-lg rounded-2xl border border-gray-200 bg-rose2 p-6 shadow-lg sm:p-8">
+        <h2 className="mb-1 text-center text-2xl font-semibold text-gray-900">
+          Add job details
         </h2>
+        <p className="mb-8 text-center text-sm text-gray-600">
+          Save a job and attach the resume you want to use for it.
+        </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-
-          <div className="flex flex-col gap-1">
-            <label htmlFor="company" className="text-sm font-medium">Company Name</label>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="company" className="text-sm font-medium text-gray-800">
+              Company name
+            </label>
             <input
+              id="company"
               name="company"
               type="text"
-              placeholder="Add company name"
-              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              required
+              placeholder="e.g. Acme Corp"
+              className={inputClass}
             />
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="role" className="text-sm font-medium">Role</label>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="role" className="text-sm font-medium text-gray-800">
+              Role
+            </label>
             <input
+              id="role"
               name="role"
               type="text"
-              placeholder="Add role"
-              className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              required
+              placeholder="e.g. Frontend Developer"
+              className={inputClass}
             />
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="summary" className="text-sm font-medium">Description</label>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="summary" className="text-sm font-medium text-gray-800">
+              Description
+            </label>
             <textarea
+              id="summary"
               name="summary"
               ref={textareaRef}
               onInput={handleInput}
-              rows={1}
-              placeholder="Add job description..."
-              className="w-full border border-gray-300 rounded-md px-3 py-2 resize-none overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-400"
+              rows={3}
+              placeholder="Paste the job description..."
+              className={`${inputClass} min-h-[88px] resize-none overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
             />
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="resume" className="text-sm font-medium">Upload Resume</label>
-            <input
-              name="resume"
-              type="file"
-              className="w-full border border-gray-300 rounded-md px-3 py-2 bg-white cursor-pointer"
-            />
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="resume" className="text-sm font-medium text-gray-800">
+              Resume
+            </label>
+            <label
+              htmlFor="resume"
+              className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-gray-400 bg-white px-3.5 py-3 text-sm transition hover:border-gray-900 focus-within:ring-2 focus-within:ring-gray-900/15"
+            >
+              <span className="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white">
+                Choose file
+              </span>
+              <span className="truncate text-gray-600">
+                {fileName || "No file selected"}
+              </span>
+              <input
+                id="resume"
+                name="resume"
+                type="file"
+                accept=".pdf,.doc,.docx"
+                className="sr-only"
+                onChange={(e) => setFileName(e.target.files?.[0]?.name || "")}
+              />
+            </label>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="bg-black text-white py-2 rounded"
+            className="mt-2 w-full rounded-lg bg-gray-900 py-2.5 text-sm font-medium text-white transition hover:bg-black focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Add Job
+            {loading ? "Adding job..." : "Add job"}
           </button>
-
         </form>
-
-        
-         
-     
-
       </div>
     </div>
   );

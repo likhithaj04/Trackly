@@ -5,11 +5,11 @@ import Addjob from '../joblist/AddJob'
 
 function Welcome() {
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col ">
       <Navbar />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />
-        <div className="flex-1 overflow-y-auto p-4 ">
+        <div className="flex-1 overflow-hidden ">
           <Outlet />
         </div>
       </div>
