@@ -1,13 +1,22 @@
-import React, { useEffect } from 'react'
+import React, { useEffect,useRef } from 'react'
 import api from '../../utils/api'
 import { useState } from 'react'
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export default function Interview() {
+  
+const insightCache = useRef(new Map());
+
+
   const [interviewData, setInterviewData] = useState([])
+  const [insight,setInsight]=useState("")
+  const [loading,setLoading]=useState(false)
+
   useEffect(() => {
     const allinterviewData = async () => {
       const res = await api.get("/job/interview")
-      console.log(res.data);
+      console.log(res.data.data);
       setInterviewData(res.data)
     }
 
@@ -15,16 +24,34 @@ export default function Interview() {
 
   }, [])
 
+
   const handleInsights=async(job)=>{
     try{
+             setLoading(true)
+
+const cachedInsight = insightCache.current.get(job._id);
+
+    if (cachedInsight) {
+      setInsight(cachedInsight);
+      setLoading(false)
+      return;
+    }   
       const {company,role,summary}=job
     const res=await api.post("/job/insight",{
       company,role,summary
     })
-  console.log("sent data");
+  
+    const generatedInsight = res.data.data;
+
+    insightCache.current.set(job._id, generatedInsight);
+
+    setInsight(generatedInsight);
+
     }catch(err){
       console.log(err);
       
+    } finally{
+      setLoading(false)
     }
   
   }
@@ -90,6 +117,17 @@ export default function Interview() {
         </tbody>
 
       </table>
+      <div>
+        { 
+      
+        loading?<h1>Loading...</h1>:
+        <div className="prose max-w-none">
+  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+    {insight}
+  </ReactMarkdown>
+</div>
+        }
+      </div>
 
     </div>
   )

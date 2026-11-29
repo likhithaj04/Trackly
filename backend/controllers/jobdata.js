@@ -311,14 +311,15 @@ module.exports.insights=async(req,res)=>{
   try{
     
     const {company,role,summary}= req.body;
-    const res=getInsights(company,role,summary)
+    const insight=await getInsights(company,role,summary)
 
 
-  console.log(res.insights);
-  
+   res.status(200).json({
+    data:insight
+   })
      
   }catch(err){
     console.log(err);
-    
+    res.send(err)
   }
 }
