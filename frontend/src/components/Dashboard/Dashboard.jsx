@@ -45,7 +45,7 @@ const colors=["#106A52","#A7C1DC","#868CFD","#FFADC6","#df0901"]
   if (loading) return <p>Loading...</p>;
 
   return (
-    <div>
+    <div className="h-screen bg-linear-to-br from-purple-200 via-purple-100 to-gray-800 text-slate-900 p-6 px-5 py-4">
       <h1>Dashboard
       </h1>
       <Stats stats={stats} pieData={pieData} colors={colors}/>

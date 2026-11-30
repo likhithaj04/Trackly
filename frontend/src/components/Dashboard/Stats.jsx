@@ -11,12 +11,12 @@ const STAT_CARDS = [
 
 export default function Stats({ stats, pieData, colors }) {
   return (
-    <div>
-      <h2>Stats</h2>
+    <div className=" bg-purple-100 p-6 border rounded-2xl border-purple-950">
+      <h2 className="font-bold">Stats</h2>
 
-      <div className="flex gap-7">
+      <div className="flex gap-8 p-5  bg-indigo-900 w-4xl border rounded-2xl">
         {STAT_CARDS.map(({ label, key }) => (
-          <div key={key}>
+          <div className=" text-white" key={key}>
             <h3>{label}</h3>
             <span>{stats[key]}</span>
           </div>

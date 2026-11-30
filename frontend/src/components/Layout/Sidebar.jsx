@@ -8,14 +8,13 @@ export default function Sidebar() {
     { path: "/app/report", label: "Weekly Report" },
     {path:"/app/addjob",label:"Add Job"},
     {path:"/app/interview",label:"Interview"}
-
+    
 
   ];
 
   return (
-    <div className="w-64 bg-[#202123] text-white flex flex-col p-4">
+    <div className="w-64 bg-linear-to-br from-white via-slate-100 to-slate-300 p-2 border-r-2 pt-8">
 
-      <h2 className="text-xl font-semibold mb-8">Trackly</h2>
 
       <div className="flex flex-col gap-2">
         {menu.map((item) => (
@@ -24,7 +23,7 @@ export default function Sidebar() {
             to={item.path}
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-md transition
-              ${isActive ? "bg-[#343541]" : "hover:bg-[#2a2b32]"}`
+              ${isActive ? "bg-[#bdc1ec]" : "hover:bg-[#a09ac5]"}`
             }
           >
             <span>{item.icon}</span>
