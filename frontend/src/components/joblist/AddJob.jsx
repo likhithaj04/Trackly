@@ -40,7 +40,7 @@ function AddJob() {
   }
 
   return (
-    <div className="flex h-screen overflow-y-auto bg-lavender2  [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+    <div className="flex h-screen overflow-y-auto bg-slate-300  [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <div className="m-auto w-full max-w-lg rounded-2xl border border-gray-200 bg-rose2 p-6 shadow-lg sm:p-8">
         <h2 className="mb-1 text-center text-2xl font-semibold text-gray-900">
           Add job details
