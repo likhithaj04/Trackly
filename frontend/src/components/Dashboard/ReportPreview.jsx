@@ -8,7 +8,7 @@ export default function ReportPreview({ stats }) {
     : 0
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-4">
+    <div className="bg-white border-2 border-purple-950 rounded-2xl p-9">
       <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mb-3">Report preview</p>
       <div className="space-y-3 text-sm text-slate-600">
         <p><span className="font-medium text-slate-900">{stats.applicationCount} applications</span> tracked total</p>
@@ -18,7 +18,7 @@ export default function ReportPreview({ stats }) {
       </div>
       <button
         onClick={() => navigate('/app/report')}
-        className="mt-4 w-full text-xs border border-slate-200 rounded-lg py-2 text-slate-500 hover:bg-slate-50 transition-colors"
+        className="mt-20 w-full text-xs border border-slate-900 rounded-lg py-2 text-slate-500 hover:bg-slate-200 hover:cursor-pointer"
       >
         View full AI report →
       </button>

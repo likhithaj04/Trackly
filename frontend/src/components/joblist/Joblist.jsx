@@ -6,6 +6,7 @@ import { FaFileAlt } from "react-icons/fa";
 export default function Joblist() {
   const [jobs, setJobs] = useState([]);
   const [selectedResume, setSelectedResume] = useState(null);
+  const [expandedRows, setExpandedRows] = useState({});
 
   useEffect(() => {
     api.get("job/alljob")
@@ -19,27 +20,39 @@ export default function Joblist() {
   const statusStyles = {
     applied: "bg-blue-100 text-blue-700",
     interview: "bg-yellow-100 text-yellow-700",
-    interviewed:"bg-blue-300 text-black",
-    assessment:"bg-indigo-100 text-yellow-700",
+    interviewed: "bg-blue-300 text-black",
+    assessment: "bg-indigo-100 text-yellow-700",
     rejected: "bg-red-100 text-red-700",
     selected: "bg-green-100 text-green-700",
   };
   const updateStatus = async (jobId, updatedFields) => {
     try {
-       await api.patch(`job/jobstatus/${jobId}`, updatedFields);
+      await api.patch(`job/jobstatus/${jobId}`, updatedFields);
 
-    setJobs((prevJobs) =>
-      prevJobs.map((job) =>
-        job._id === jobId
-          ? { ...job, ...updatedFields }
-          : job
-      )
-    );
-    
+      setJobs((prevJobs) =>
+        prevJobs.map((job) =>
+          job._id === jobId
+            ? { ...job, ...updatedFields }
+            : job
+        )
+      );
+
     } catch (err) {
       console.log(err);
     }
   };
+
+const getPreview = (summary) => {
+  if (!summary) return "";
+
+  const words = summary.split(/\s+/);
+
+  return words.length > 20
+    ? words.slice(0, 20).join(" ") + "..."
+    : summary;
+};
+
+
   return (
     <div className="p-6">
       <div className="max-w-9xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden">
@@ -84,10 +97,43 @@ export default function Joblist() {
                     <td className="px-6 py-4 text-gray-700">
                       {job.role}
                     </td>
+<td className="px-6 py-4 text-gray-600 max-w-md">
+  {expandedRows[job._id] ? (
+    <>
+      {job.summary}
 
-                    <td className="px-6 py-4 text-gray-600 line-clamp-2">
-                      {job.summary}
-                    </td>
+      <button
+        onClick={() =>
+          setExpandedRows(prev => ({
+            ...prev,
+            [job._id]: false
+          }))
+        }
+        className="text-indigo-600 font-semibold ml-2 hover:underline"
+      >
+        Less
+      </button>
+    </>
+  ) : (
+    <>
+      {getPreview(job.summary)}
+
+      {job.summary?.split(/\s+/).length > 20 && (
+        <button
+          onClick={() =>
+            setExpandedRows(prev => ({
+              ...prev,
+              [job._id]: true
+            }))
+          }
+          className="text-indigo-600 font-semibold ml-1 hover:underline"
+        >
+          More
+        </button>
+      )}
+    </>
+  )}
+</td>
 
                     <td className="px-6 py-4 text-gray-500">
                       {new Date(job.appliedAt).toLocaleDateString()}
@@ -137,7 +183,7 @@ export default function Joblist() {
                         )}
                         className="text-indigo-600 hover:text-indigo-800"
                       >
-                        <FaFileAlt size={18} /> 
+                        <FaFileAlt size={18} />
                       </button>
                     </td>
                   </tr>

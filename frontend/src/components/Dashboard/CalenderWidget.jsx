@@ -12,13 +12,13 @@ export default function CalendarWidget({ eventDates }) {
   const interviewSet = new Set(eventDates.interview)
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-4">
+    <div className="bg-white border-2 border-black rounded-2xl md:p-10">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-sm font-medium">{monthName} {year}</p>
+        <p className="text-lg font-medium">{monthName} {year}</p>
       </div>
       <div className="grid grid-cols-7 gap-0.5 text-center">
         {['S','M','T','W','T','F','S'].map((d,i) => (
-          <div key={i} className="text-xs text-slate-400 py-1">{d}</div>
+          <div key={i} className="text-xl text-slate-400 py-1">{d}</div>
         ))}
         {Array(firstDay).fill(null).map((_,i) => <div key={'e'+i}/>)}
         {Array.from({length: daysInMonth}, (_,i) => i+1).map(d => (

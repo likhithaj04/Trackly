@@ -10,7 +10,7 @@ const STATUS_STYLES = {
 
 export default function RecentJobs({ jobs }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-4">
+    <div className="bg-white border-2 border-purple-950 rounded-2xl p-4">
       <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mb-3">Recent applications</p>
       <div className="space-y-1">
         {jobs.map(job => (
