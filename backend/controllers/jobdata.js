@@ -30,51 +30,14 @@ module.exports.addJobData = async (req, res) => {
 //   // Run AI call and Cloudinary upload in parallel
   const [uploadResult] = await Promise.all([
 
-//     // AI call — now via groq-sdk
-//     groq.chat.completions.create({
-//       model: "openai/gpt-oss-20b",
-//       messages: [
-//         { role: "system", content: "You write concise, personalized job outreach messages." },
-//         {
-//           role: "user",
-//           content: `
-// You must ONLY use information explicitly found in the resume below.
-
-// Task:
-// 1. Extract 1–2 real skills or projects mentioned in the resume.
-// 2. Use ONLY those extracted details to write a short outreach message.
-
-// Resume:
-// ${resumeText}
-
-// Job Details:
-// Company: ${company}
-// Role:${role}
-// Summary: ${summary}
-
-// Strict Rules:
-// - DO NOT assume or invent skills (e.g., MERN, React) unless they appear in the resume
-// - DO NOT use generic praise (e.g., "impressive background", "strong profile")
-// - DO NOT repeat the full resume
-// - Use exactly 1–2 specific skills or projects from the resume
-// - Keep it under 80 words
-// - Make it sound natural and human
-
-// Output:
-// Only return the final outreach message. No explanations.
-// `
-//         }
-//       ]
-//     }),
-
 //     // Cloudinary upload — using hash as public_id prevents duplicate uploads
     new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
         {
           folder: 'TRACKLY',
-          resource_type: 'raw',
+          resource_type: 'image',
           format: 'pdf',
-          public_id: fileHash,
+          public_id: `${fileHash}.pdf`,
           overwrite: false,
         },
         (error, result) => error ? reject(error) : resolve(result)
@@ -85,8 +48,13 @@ module.exports.addJobData = async (req, res) => {
 
 //   const message = outreach.choices[0].message.content;
   const resumeUrl = uploadResult.secure_url;
-console.log("resume url here added",resumeUrl);
-
+console.log({
+  public_id: uploadResult.public_id,
+  resource_type: uploadResult.resource_type,
+  format: uploadResult.format,
+  secure_url: uploadResult.secure_url,
+  created_at: uploadResult.created_at
+});
   const job = new Job({
     company, role, summary,
   statusDate: new Date(),

@@ -16,7 +16,7 @@ app.use(cookieParser());
 
 
 const allowedOrigin=[
-    // 'https://trackly-alpha-silk.vercel.app',
+    'https://trackly-alpha-silk.vercel.app',
     'http://localhost:5173'
 ]
 

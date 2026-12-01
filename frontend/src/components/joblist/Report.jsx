@@ -1,4 +1,4 @@
-import React, { useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import api from "../../utils/api";
 import {
   FaBriefcase,
@@ -11,182 +11,165 @@ import {
 
 let reportCache = null;
 
+// lines that start a new section in the report
+const headings = [
+  "Total Applications",
+  "Status Breakdown",
+  "Recent Activity",
+  "Upcoming Interviews",
+  "Insights",
+  "Suggestions",
+  "Motivational",
+];
+
 export default function Report() {
   const [report, setReport] = useState(reportCache);
   const [loading, setLoading] = useState(!reportCache);
 
- useEffect(() => {
+  useEffect(() => {
     if (reportCache) return;
 
-    api.get("/job/report")
-      .then(res => {
+    api
+      .get("/job/report")
+      .then((res) => {
         reportCache = res.data.report;
         setReport(res.data.report);
       })
-      .catch(err => console.log(err))
+      .catch((err) => console.log(err))
       .finally(() => setLoading(false));
   }, []);
-  
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50">
-        <div className="w-12 h-12 border-4 border-slate-300 border-t-black rounded-full animate-spin"></div>
-
-        <p className="mt-4 text-slate-500 text-lg">
-          Generating Report...
-        </p>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-purple-100 via-purple-50 to-slate-300">
+        <div className="w-10 h-10 border-4 border-purple-200 border-t-indigo-900 rounded-full animate-spin"></div>
+        <p className="mt-4 text-slate-600">Generating report...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 md:p-10">
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-slate-900">
-          Weekly Career Report
-        </h1>
+    <div className="min-h-screen bg-gradient-to-br from-purple-100 via-purple-50 to-slate-300 p-4 md:p-6">
+      <h1 className="text-xl font-semibold text-slate-900">
+        Weekly career report
+      </h1>
+      <p className="text-slate-500 text-sm mb-5">
+        Your job tracking summary for this week.
+      </p>
 
-        <p className="text-slate-500 mt-2">
-          Your weekly job tracking insights and updates.
-        </p>
-      </div>
-
-      <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-10">
-        <div className="space-y-8">
-          {report ? formatReport(report) : "No Report Found"}
+      {report ? (
+        <div className="space-y-4">{getSections(report).map(showSection)}</div>
+      ) : (
+        <div className="bg-white border border-purple-300 rounded-2xl p-6 text-slate-500">
+          No report found.
         </div>
-      </div>
+      )}
     </div>
   );
 }
 
-function formatReport(text) {
-  const cleanLines = text
+// split the report text into sections, one for each heading
+function getSections(text) {
+  const lines = text
     .split("\n")
     .filter(
       (line) =>
         line.trim() !== "" &&
-        !line.includes("====") &&
-        !line.includes("----")
+        !line.includes("===") &&
+        !line.includes("---") &&
+        !line.includes("Weekly Career Tracking Report")
     );
 
-  return cleanLines.map((line, index) => {
-    // Main Title
-    if (line.includes("Weekly Career Tracking Report")) {
-      return (
-        <h1
-          key={index}
-          className="text-3xl font-bold text-slate-900"
-        >
-           Weekly Career Tracking Report
-        </h1>
-      );
-    }
+  const sections = [];
+  let current = { title: "", lines: [] };
 
-    // Section Headings
-    if (
-      line.includes("Total Applications") ||
-      line.includes("Status Breakdown") ||
-      line.includes("Recent Activity Summary") ||
-      line.includes("Upcoming Interviews") ||
-      line.includes("Insights and Observations") ||
-      line.includes("Suggestions for Improvement") ||
-      line.includes("Motivational Closing Summary")
-    ) {
-      return (
-        <div
-          key={index}
-          className="flex items-center gap-3 pt-4"
-        >
-          {getIcon(line)}
+  lines.forEach((line) => {
+    const isHeading = headings.some((h) => line.includes(h));
 
-          <h2 className="text-2xl font-semibold text-slate-800">
-            {line.replace(/\*/g, "")}
-          </h2>
-        </div>
-      );
-    }
-
-    if (line.includes("|")) {
-      const parts = line
-        .split("|")
-        .map((item) => item.trim())
-        .filter((item) => item !== "");
-
-      if (
-        parts.includes("Status") ||
-        parts.some((p) => p.includes("---"))
-      ) {
-        return null;
+    if (isHeading) {
+      // save the previous section if it has anything in it
+      if (current.title || current.lines.length > 0) {
+        sections.push(current);
       }
-
-      return (
-        <div
-          key={index}
-          className="flex items-center justify-between bg-slate-100 rounded-2xl px-5 py-4"
-        >
-          <p className="font-medium text-slate-700">{parts[0]}</p>
-
-          <span className="bg-black text-white text-sm px-3 py-1 rounded-full">
-            {parts[1]}
-          </span>
-        </div>
-      );
+      current = { title: line.replace(/\*/g, "").replace(/#/g, "").trim(), lines: [] };
+    } else {
+      current.lines.push(line);
     }
-    if (
-      line.trim().startsWith("-") ||
-      line.trim().startsWith("*")
-    ) {
-      return (
-        <div
-          key={index}
-          className="flex gap-3 items-start"
-        >
-          <div className="w-2 h-2 rounded-full bg-black mt-3"></div>
+  });
 
-          <p className="text-slate-700 leading-7">
-            {line.replace(/^[-*]\s*/, "").replace(/\*/g, "")}
-          </p>
+  sections.push(current);
+  return sections;
+}
+
+function showSection(section, index) {
+  return (
+    <div
+      key={index}
+      className="bg-white border border-purple-300 rounded-2xl p-5"
+    >
+      {section.title && (
+        <div className="flex items-center gap-2 mb-3 text-indigo-900">
+          {getIcon(section.title)}
+          <h2 className="font-semibold">{section.title}</h2>
         </div>
-      );
+      )}
+
+      <div className="space-y-2">{section.lines.map(showLine)}</div>
+    </div>
+  );
+}
+
+function showLine(line, index) {
+  // table row like | Applied | 3 |
+  if (line.includes("|")) {
+    const parts = line
+      .split("|")
+      .map((item) => item.trim())
+      .filter((item) => item !== "");
+
+    // skip the table header row
+    if (parts.includes("Status")) {
+      return null;
     }
 
     return (
-      <p
+      <div
         key={index}
-        className="text-slate-700 leading-7"
+        className="flex items-center justify-between bg-purple-50 rounded-lg px-4 py-2"
       >
-        {line.replace(/\*/g, "")}
-      </p>
+        <p className="text-slate-700 text-sm">{parts[0]}</p>
+        <span className="bg-indigo-900 text-white text-xs px-3 py-1 rounded-full">
+          {parts[1]}
+        </span>
+      </div>
     );
-  });
+  }
+
+  // bullet point
+  if (line.trim().startsWith("-") || line.trim().startsWith("*")) {
+    return (
+      <div key={index} className="flex gap-3 items-start">
+        <div className="w-1.5 h-1.5 rounded-full bg-indigo-900 mt-2"></div>
+        <p className="text-slate-700 text-sm leading-6">
+          {line.replace(/^\s*[-*]\s*/, "").replace(/\*/g, "")}
+        </p>
+      </div>
+    );
+  }
+
+  // normal text
+  return (
+    <p key={index} className="text-slate-700 text-sm leading-6">
+      {line.replace(/\*/g, "")}
+    </p>
+  );
 }
 
 function getIcon(title) {
-  if (title.includes("Total Applications")) {
-    return <FaBriefcase className="text-blue-600 text-lg" />;
-  }
-
-  if (title.includes("Status Breakdown")) {
-    return <FaChartPie className="text-green-600 text-lg" />;
-  }
-
-  if (title.includes("Recent Activity")) {
-    return <FaClock className="text-yellow-500 text-lg" />;
-  }
-
-  if (title.includes("Upcoming Interviews")) {
-    return <FaCalendarAlt className="text-purple-600 text-lg" />;
-  }
-
-  if (title.includes("Insights")) {
-    return <FaLightbulb className="text-orange-500 text-lg" />;
-  }
-
-  if (title.includes("Suggestions")) {
-    return <FaRocket className="text-pink-600 text-lg" />;
-  }
-
-  return <FaBriefcase className="text-blue-600 text-lg" />;
+  if (title.includes("Status Breakdown")) return <FaChartPie />;
+  if (title.includes("Recent Activity")) return <FaClock />;
+  if (title.includes("Upcoming Interviews")) return <FaCalendarAlt />;
+  if (title.includes("Insights")) return <FaLightbulb />;
+  if (title.includes("Suggestions")) return <FaRocket />;
+  return <FaBriefcase />;
 }

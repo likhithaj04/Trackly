@@ -2,6 +2,7 @@
 import React from 'react'
 import Navbar from '../Nav/Navbar'
 import { useNavigate } from 'react-router-dom'
+import landing from '../../assets/landing.png'
 
 export default function Landing() {
   const navigate = useNavigate()
@@ -49,7 +50,7 @@ export default function Landing() {
 
             {/* Replace with your dashboard screenshot */}
             <img
-              src="/dashboard.png"
+              src={landing}
               alt="Trackly dashboard preview"
               className="w-full h-full object-cover"
             />
