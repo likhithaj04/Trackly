@@ -205,7 +205,7 @@ const handleDelete = async (jobId) => {
 </button>
                     </td>
                     <td>
-                      <button onClick={()=>handleDelete(job._id)}>Delete</button>
+                      <button onClick={()=>handleDelete(job._id)} className="hover:cursor-pointer hover:text-slate-700 hover:font-bold">Delete</button>
                     </td>
                   </tr>
                 );
