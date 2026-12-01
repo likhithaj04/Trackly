@@ -41,7 +41,7 @@ export default function Report() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-purple-100 via-purple-50 to-slate-300">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-linear-to-br from-purple-100 via-purple-50 to-slate-300">
         <div className="w-10 h-10 border-4 border-purple-200 border-t-indigo-900 rounded-full animate-spin"></div>
         <p className="mt-4 text-slate-600">Generating report...</p>
       </div>
@@ -49,7 +49,7 @@ export default function Report() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-100 via-purple-50 to-slate-300 p-4 md:p-6">
+    <div className="min-h-screen bg-linear-to-br from-purple-100 via-purple-50 to-slate-300 p-4 md:p-6">
       <h1 className="text-xl font-semibold text-slate-900">
         Weekly career report
       </h1>

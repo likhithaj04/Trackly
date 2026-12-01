@@ -94,7 +94,7 @@ export default function Interview() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-100 via-purple-50 to-slate-300 p-4 md:p-6">
+    <div className="min-h-screen bg-linear-to-br from-purple-100 via-purple-50 to-slate-300 p-4 md:p-6">
       <h1 className="text-xl font-semibold text-slate-900">Interviews</h1>
       <p className="text-slate-500 text-sm mb-5">
         Your interview rounds and AI insights for each one.
