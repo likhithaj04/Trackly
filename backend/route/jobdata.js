@@ -15,5 +15,6 @@ router.get('/report',verifyToken,wrapAsync(jobdataController.report))
 router.get('/stats',verifyToken,wrapAsync(jobdataController.stats))
 router.get('/interview',verifyToken,wrapAsync(jobdataController.interview))
 router.post("/insight",verifyToken,wrapAsync(jobdataController.insights))
+router.post("/deleteJobs/:id",verifyToken,wrapAsync(jobdataController.deleteJobs))
 
 module.exports = router;

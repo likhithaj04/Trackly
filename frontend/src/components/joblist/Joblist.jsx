@@ -1,21 +1,15 @@
 import { useEffect, useState } from "react";
 import api from "../../utils/api";
 import { FaFileAlt } from "react-icons/fa";
+import { toast } from "react-toastify";
+import { useJobs } from "../Auth/JobContext";
 
 
 export default function Joblist() {
-  const [jobs, setJobs] = useState([]);
   const [selectedResume, setSelectedResume] = useState(null);
   const [expandedRows, setExpandedRows] = useState({});
-
-  useEffect(() => {
-    api.get("job/alljob")
-      .then((res) => {
-        setJobs(res.data.data);
-        console.log(res.data.data);
-      })
-      .catch((err) => console.log(err));
-  }, []);
+const [job,setJobs]=useState([])
+const { jobs, dispatch, loading } = useJobs()
 
   const statusStyles = {
     applied: "bg-blue-100 text-blue-700",
@@ -25,22 +19,23 @@ export default function Joblist() {
     rejected: "bg-red-100 text-red-700",
     selected: "bg-green-100 text-green-700",
   };
+ 
   const updateStatus = async (jobId, updatedFields) => {
-    try {
-      await api.patch(`job/jobstatus/${jobId}`, updatedFields);
+  try {
+    await api.patch(`job/jobstatus/${jobId}`, updatedFields);
 
-      setJobs((prevJobs) =>
-        prevJobs.map((job) =>
-          job._id === jobId
-            ? { ...job, ...updatedFields }
-            : job
-        )
-      );
+    dispatch({
+      type: 'UPDATE_JOB',
+      payload: {
+        id: jobId,
+        fields: updatedFields
+      }
+    });
 
-    } catch (err) {
-      console.log(err);
-    }
-  };
+  } catch (err) {
+    console.log(err);
+  }
+};
 
 const getPreview = (summary) => {
   if (!summary) return "";
@@ -52,6 +47,22 @@ const getPreview = (summary) => {
     : summary;
 };
 
+const handleDelete = async (jobId) => {
+  try {
+    await api.post(`job/deleteJobs/${jobId}`);
+
+    dispatch({
+      type: 'DELETE_JOB',
+      payload: jobId
+    });
+
+    toast.success("Job deleted successfully");
+
+  } catch (err) {
+    console.log(err);
+    toast.error("Failed to delete, try again later");
+  }
+};
 
   return (
     <div className="p-6">
@@ -178,13 +189,23 @@ const getPreview = (summary) => {
                     </td>
                     <td className="px-6 py-4">
                       <button
-                        onClick={() => setSelectedResume(
-                          `https://docs.google.com/gview?url=${encodeURIComponent(job.resumeUrl + "?inline=true")}&embedded=true`
-                        )}
-                        className="text-indigo-600 hover:text-indigo-800"
-                      >
-                        <FaFileAlt size={18} />
-                      </button>
+  onClick={() => {
+    if (!job.resumeUrl) {
+      console.log("Resume URL not found");
+      return;
+    }
+
+    const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(job.resumeUrl)}`;
+
+    setSelectedResume(viewerUrl);
+  }}
+  className="text-indigo-600 hover:text-indigo-800"
+>
+  <FaFileAlt size={18} />
+</button>
+                    </td>
+                    <td>
+                      <button onClick={()=>handleDelete(job._id)}>Delete</button>
                     </td>
                   </tr>
                 );

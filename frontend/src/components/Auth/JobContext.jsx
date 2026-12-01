@@ -1,32 +1,83 @@
-// context/JobContext.jsx
+
 import { createContext, useContext, useReducer, useEffect } from 'react';
 import api from '../../utils/api';
 
 const JobContext = createContext(null);
 
 function jobReducer(state, action) {
-  switch (action.type) {
-    case 'SET_JOBS':
-      return { ...state, jobs: action.payload, loading: false };
-    case 'UPDATE_JOB':
-      return {
-        ...state,
-        jobs: state.jobs.map(j =>
-          j._id === action.payload.id ? { ...j, ...action.payload.fields } : j
-        ),
-      };
-    default:
-      return state;
+
+  if (action.type === 'SET_JOBS') {
+    return {
+      ...state,
+      jobs: action.payload,
+      loading: false
+    };
   }
+
+  if (action.type === 'ADD_JOB') {
+    return {
+      ...state,
+      jobs: [...state.jobs, action.payload]
+    };
+  }
+
+  if (action.type === 'UPDATE_JOB') {
+    return {
+      ...state,
+      jobs: state.jobs.map(job =>
+        job._id === action.payload.id
+          ? { ...job, ...action.payload.fields }
+          : job
+      )
+    };
+  }
+
+  if (action.type === 'DELETE_JOB') {
+    return {
+      ...state,
+      jobs: state.jobs.filter(
+        job => job._id !== action.payload
+      )
+    };
+  }
+
+  if (action.type === 'SET_LOADING') {
+    return {
+      ...state,
+      loading: action.payload
+    };
+  }
+
+  return state;
 }
 
 export function JobProvider({ children }) {
-  const [state, dispatch] = useReducer(jobReducer, { jobs: [], loading: true });
+  const [state, dispatch] = useReducer(jobReducer, {
+    jobs: [],
+    loading: true
+  });
 
   useEffect(() => {
-    api.get('job/alljob')
-      .then(res => dispatch({ type: 'SET_JOBS', payload: res.data.data }))
-      .catch(err => console.log(err));
+    const fetchJobs = async () => {
+      try {
+        const res = await api.get('job/alljob');
+
+        dispatch({
+          type: 'SET_JOBS',
+          payload: res.data.data
+        });
+
+      } catch (err) {
+        console.log(err);
+      } finally {
+        dispatch({
+          type: 'SET_LOADING',
+          payload: false
+        });
+      }
+    };
+
+    fetchJobs();
   }, []);
 
   return (

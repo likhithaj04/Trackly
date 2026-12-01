@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import api from "../../utils/api";
 import { toast } from "react-toastify";
+import { useJobs } from "../Auth/JobContext";
 
 const inputClass =
   "w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 " +
@@ -11,6 +12,7 @@ function AddJob() {
   const textareaRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [fileName, setFileName] = useState("");
+const {dispatch}=useJobs()
 
   const handleInput = () => {
     const el = textareaRef.current;
@@ -18,26 +20,41 @@ function AddJob() {
     el.style.height = el.scrollHeight + "px";
   };
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    setLoading(true);
-    try {
-      const formData = new FormData(form);
-      await api.post("/job/jobdata", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      toast.success("Job added");
-      form.reset();
-      setFileName("");
-      if (textareaRef.current) textareaRef.current.style.height = "auto";
-    } catch (err) {
-      console.error(err);
-      toast.error("Unable to add job");
-    } finally {
-      setLoading(false);
+
+async function handleSubmit(e) {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  setLoading(true);
+
+  try {
+    const formData = new FormData(form);
+
+    const res = await api.post("/job/jobdata", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    dispatch({
+      type: "ADD_JOB",
+      payload: res.data.data
+    });
+
+    toast.success("Job added");
+
+    form.reset();
+    setFileName("");
+
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto";
     }
+
+  } catch (err) {
+    console.error(err);
+    toast.error("Unable to add job");
+  } finally {
+    setLoading(false);
   }
+}
 
   return (
     <div className="flex h-screen overflow-y-auto bg-slate-300  [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">

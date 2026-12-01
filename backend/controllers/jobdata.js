@@ -85,16 +85,20 @@ module.exports.addJobData = async (req, res) => {
 
 //   const message = outreach.choices[0].message.content;
   const resumeUrl = uploadResult.secure_url;
+console.log("resume url here added",resumeUrl);
 
   const job = new Job({
     company, role, summary,
-    // outreachmsg: message,
+  statusDate: new Date(),
     resumeUrl,
     user: req.user.id
   });
   await job.save();
 
-  res.send({ success: true});
+res.status(201).json({
+  message: "Job added successfully",
+  data: job
+});
 };
 
 //add job
@@ -321,5 +325,26 @@ module.exports.insights=async(req,res)=>{
   }catch(err){
     console.log(err);
     res.send(err)
+  }
+}
+
+
+module.exports.deleteJobs=async(req,res)=>{
+  try{
+    console.log("reachedddddddd");
+    
+     const user= req.user.id
+     const id=req.params.id
+     console.log(id,user);
+     
+     await Job.findOneAndDelete({
+      user:user,
+      _id:id
+     })
+     res.status(200).json({message:"Job deleted"})
+    
+  }catch(err){
+    console.log(err);
+    
   }
 }
