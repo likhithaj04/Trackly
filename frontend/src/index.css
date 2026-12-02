@@ -17,3 +17,9 @@
  --color-dusty3:#B6919D;
  --color-periwinkle2:#9D6C7C;
 }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
