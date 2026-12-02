@@ -57,17 +57,17 @@ async function handleSubmit(e) {
 }
 
   return (
-<div className="h-full w-full overflow-hidden bg-slate-300 p-3 sm:p-4 flex">
-  <div className="m-auto w-full max-w-lg max-h-full overflow-y-auto rounded-2xl border border-gray-200 bg-rose2 p-5 shadow-lg sm:p-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+<div className="h-full w-full overflow-hidden bg-bgg p-3 sm:p-4 flex">
+  <div className="m-auto w-full max-w-lg max-h-full overflow-y-auto rounded-2xl border border-gray-200 bg-mauve-500 p-5 shadow-lg sm:p-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
     <h2 className="mb-1 text-center text-2xl font-semibold text-gray-900">
       Add job details
     </h2>
-    <p className="mb-6 text-center text-sm text-gray-600 sm:mb-8">
+    <p className="mb-6 text-center text-sm text-white sm:mb-8">
       Save a job and attach the resume you want to use for it.
     </p>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="company" className="text-sm font-medium text-gray-800">
+          <div className="flex flex-col gap-1.5 text-white">
+            <label htmlFor="company" className="text-sm font-medium text-white">
               Company name
             </label>
             <input
@@ -81,7 +81,7 @@ async function handleSubmit(e) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="role" className="text-sm font-medium text-gray-800">
+            <label htmlFor="role" className="text-sm font-medium text-white">
               Role
             </label>
             <input
@@ -95,7 +95,7 @@ async function handleSubmit(e) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="summary" className="text-sm font-medium text-gray-800">
+            <label htmlFor="summary" className="text-sm font-medium text-white">
               Description
             </label>
             <textarea
@@ -110,7 +110,7 @@ async function handleSubmit(e) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="resume" className="text-sm font-medium text-gray-800">
+            <label htmlFor="resume" className="text-sm font-medium text-white">
               Resume
             </label>
             <label

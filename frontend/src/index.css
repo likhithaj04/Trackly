@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #FAB2BB;
+  --color-primary: #FAB2--color-mocha:#E8D7EA;BB;
   --color-secondary: #EBB6AD;
   --color-accent1: #F3B9CD;
   --color-accent2: #F7A1C3;
@@ -16,6 +16,9 @@
  --color-dusty2:#D7C6C1;
  --color-dusty3:#B6919D;
  --color-periwinkle2:#9D6C7C;
+ --color-sidebar:#977BE0;
+ --color-bgg:#E8D7EA;
+ --color-mocha:#E8D7EA;
 }
 
 html, body, #root {
