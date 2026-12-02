@@ -57,7 +57,7 @@ async function handleSubmit(e) {
 }
 
   return (
-<div className="h-full w-full overflow-hidden bg-bgg p-3 sm:p-4 flex">
+<div className="h-full w-full overflow-hidden bg-pink-100 p-3 sm:p-4 flex">
   <div className="m-auto w-full max-w-lg max-h-full overflow-y-auto rounded-2xl border border-gray-200 bg-mauve-500 p-5 shadow-lg sm:p-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
     <h2 className="mb-1 text-center text-2xl font-semibold text-gray-900">
       Add job details
