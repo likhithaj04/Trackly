@@ -143,9 +143,23 @@ console.log("reaching here");
 return insights;
 
   } catch (err) {
-    console.error("Interview Intelligence Error:", err);
+    console.error("Groq error:", err.status, err.message);
 
-  return err
+    if (err.status === 429) {
+      const retryAfter = Number(err.headers?.["retry-after"]) || 60;
+      res.set("Retry-After", String(retryAfter));
+      return res.status(429).json({
+        message: "The AI service is busy right now. Please try again in a minute.",
+        retryAfter,
+      });
+    }
+
+    if (err.name === "APIConnectionTimeoutError") {
+      return res.status(504).json({ message: "The AI service took too long to respond." });
+    }
+
+    return res.status(502).json({ message: "Couldn't generate insights. Please try again." });
+  
     
   }
 };

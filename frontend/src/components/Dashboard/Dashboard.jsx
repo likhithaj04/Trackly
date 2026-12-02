@@ -45,20 +45,20 @@ const colors=["#106A52","#A7C1DC","#868CFD","#FFADC6","#df0901"]
   if (loading) return <p className="p-6">Loading...</p>;
 
 return (
-<div className="h-full overflow-hidden bg-linear-to-br from-purple-200 via-purple-100 to-gray-800 text-slate-900 p-2 sm:p-6 lg:px-8 lg:py-6 flex flex-col">
-  <h1 className="text-2xl sm:text-3xl font-bold mb-4 shrink-0">Dashboard</h1>
+  <div className="h-full overflow-y-auto xl:overflow-hidden bg-linear-to-br from-purple-200 via-purple-100 to-gray-800 text-slate-900 p-3 sm:p-6 lg:px-8 lg:py-6 flex flex-col">
+    <h1 className="text-2xl sm:text-3xl font-bold mb-4 shrink-0">Dashboard</h1>
 
-  <div className="flex-1 min-h-0 flex flex-col gap-4">
-    <Stats stats={stats} pieData={pieData} colors={colors} />
+    <div className="flex flex-col gap-4 xl:flex-1 xl:min-h-0">
+      <Stats stats={stats} pieData={pieData} colors={colors} />
 
-    <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-      <CalendarWidget eventDates={eventDates} />
-      <ReportPreview stats={stats} />
-      <div className="md:col-span-2 xl:col-span-1 min-h-0 overflow-y-auto">
-        <RecentJobs jobs={recentJobs} />
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:shrink-0">
+        <CalendarWidget eventDates={eventDates} />
+        <ReportPreview stats={stats} />
+        <div className="md:col-span-2 xl:col-span-1 min-h-0">
+          <RecentJobs jobs={recentJobs} />
+        </div>
       </div>
     </div>
   </div>
-</div>
 )
 }

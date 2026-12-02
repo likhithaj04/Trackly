@@ -110,8 +110,11 @@ function hashJobs(jobs) {
     .update(JSON.stringify(stable))
     .digest('hex');
 }
-module.exports.report = async (req, res) => {
 
+
+
+module.exports.report = async (req, res) => {
+try{
   const jobs = await Job.find({ user: req.user.id });
 
   if (!jobs || jobs.length === 0) {
@@ -188,6 +191,26 @@ ${JSON.stringify(cleanedJobs, null, 2)}
   );
 
   res.json({ success: true, report, fromCache: false });
+}catch (err) {
+    console.error("Groq error:", err.status, err.message);
+
+    if (err.status === 429) {
+      const retryAfter = Number(err.headers?.["retry-after"]) || 60;
+      res.set("Retry-After", String(retryAfter));
+      return res.status(429).json({
+        message: "The AI service is busy right now. Please try again in a minute.",
+        retryAfter,
+      });
+    }
+
+    if (err.name === "APIConnectionTimeoutError") {
+      return res.status(504).json({ message: "The AI service took too long to respond." });
+    }
+
+    return res.status(502).json({ message: "Couldn't generate insights. Please try again." });
+  
+    
+  }
 };
 
 

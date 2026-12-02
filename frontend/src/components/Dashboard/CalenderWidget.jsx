@@ -26,8 +26,9 @@ export default function CalendarWidget({ eventDates }) {
         {Array.from({ length: daysInMonth }, (_, i) => i + 1).map(d => (
           <div
             key={d}
-            className={`relative aspect-square flex items-center justify-center text-xs sm:text-sm rounded-md
-              ${d === today ? 'bg-slate-900 text-white font-medium' : 'text-slate-600'}`}
+           // was: relative aspect-square flex items-center justify-center ...
+className={`relative h-9 flex items-center justify-center text-xs sm:text-sm rounded-md
+  ${d === today ? 'bg-slate-900 text-white font-medium' : 'text-slate-600'}`}
           >
             {d}
             {interviewSet.has(d) && (

@@ -3,7 +3,6 @@ import api from "../../utils/api";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-// tailwind styles for every markdown element (no typography plugin needed)
 const markdownStyles = {
   h1: ({ children }) => (
     <h1 className="text-xl sm:text-2xl font-bold text-indigo-900 mt-6 mb-3">
@@ -51,7 +50,7 @@ const markdownStyles = {
       {children}
     </a>
   ),
-  // wide tables scroll inside their own box instead of widening the page
+
   table: ({ children }) => (
     <div className="overflow-x-auto border border-purple-300 rounded-xl mb-5">
       <table className="w-full text-sm text-left">{children}</table>
@@ -87,6 +86,7 @@ export default function Interview() {
   const [interviewData, setInterviewData] = useState([]);
   const [insight, setInsight] = useState("");
   const [loading, setLoading] = useState(false);
+  const[error,setError]=useState("")
 
   useEffect(() => {
     const getInterviews = async () => {
@@ -94,8 +94,15 @@ export default function Interview() {
         const res = await api.get("/job/interview");
         setInterviewData(res.data);
       } catch (err) {
-        console.log(err);
-      }
+  console.log(err);
+  setError(
+    err.response?.data?.message ||
+    (err.code === "ECONNABORTED" ? "This is taking too long. Please try again later" : "Couldn't load insights. Try again later.")
+  );
+  toast.error(error)
+} finally {
+  setLoading(false);
+}
     };
 
     getInterviews();
@@ -135,13 +142,14 @@ export default function Interview() {
   };
 
   const InsightButton = ({ job, className = "" }) => (
-    <button
-      className={`bg-indigo-900 text-white text-xs px-4 py-2 rounded-lg hover:bg-indigo-800 cursor-pointer whitespace-nowrap ${className}`}
-      onClick={() => handleInsights(job)}
-    >
-      Get insights
-    </button>
-  );
+  <button
+    disabled={loading}
+    className={`bg-indigo-900 text-white text-xs px-4 py-2 rounded-lg hover:bg-indigo-800 cursor-pointer whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-indigo-900 ${className}`}
+    onClick={() => handleInsights(job)}
+  >
+    {loading ? "Loading..." : "Get insights"}
+  </button>
+);
 
   const StatusBadge = ({ status }) => (
     <span className="inline-block bg-purple-100 text-indigo-900 text-xs px-3 py-1 rounded-full">
@@ -195,7 +203,6 @@ export default function Interview() {
           ))}
         </ul>
 
-        {/* ===== Desktop: table (shown from lg up) ===== */}
         <div className="hidden lg:block overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="bg-indigo-900 text-white">

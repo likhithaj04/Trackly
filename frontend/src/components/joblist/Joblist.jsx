@@ -7,7 +7,7 @@ import { useJobs } from "../Auth/JobContext";
 const STATUS_OPTIONS = [
   { value: "applied", label: "Applied" },
   { value: "interview", label: "Interview" },
-  { value: "interviewed", label: "Interviewed" }, // was "interviewd" (typo) so the style never matched
+  { value: "interviewd", label: "Interviewed" }, 
   { value: "assessment", label: "Assessment" },
   { value: "joboffer", label: "Job offer" },
   { value: "rejected", label: "Rejected" },
@@ -247,7 +247,6 @@ export default function Joblist() {
         </div>
       </div>
 
-      {/* Resume modal */}
       {selectedResume && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
           <div

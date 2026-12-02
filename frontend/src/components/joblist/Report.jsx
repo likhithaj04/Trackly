@@ -8,6 +8,7 @@ import {
   FaLightbulb,
   FaRocket,
 } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 let reportCache = null;
 
@@ -25,6 +26,7 @@ const headings = [
 export default function Report() {
   const [report, setReport] = useState(reportCache);
   const [loading, setLoading] = useState(!reportCache);
+  const [error,setError]=useState("")
 
   useEffect(() => {
     if (reportCache) return;
@@ -35,7 +37,12 @@ export default function Report() {
         reportCache = res.data.report;
         setReport(res.data.report);
       })
-      .catch((err) => console.log(err))
+.catch((err) => {
+  const message = err.response?.data?.message || "Couldn't generate the report. Try again.";
+
+  setError(message);
+  toast.error(message);
+})
       .finally(() => setLoading(false));
   }, []);
 
