@@ -12,25 +12,27 @@ export default function AuthProvider({ children }) {
     checkAuth();
   }, []);
 
-  const checkAuth = async () => {
-    try {
-      const res = await api.get("/auth/verify", {
-        withCredentials: true,
-      });
+ const checkAuth = async () => {
+  try {
+    const res = await api.get("/auth/verify", {
+      withCredentials: true,
+    });
 
-      if (res.data.success) {
-        setUser({
-          isAuthenticated: true,
-          user: res.data.user,
-        });
-      }
-    } catch (err) {
-      console.log("Not authenticated");
+    if (res.data.success && res.data.user) {
+      setUser({
+        isAuthenticated: true,
+        user: res.data.user,
+      });
+    } else {
       setUser(null);
-    } finally {
-      setLoading(false);
     }
-  };
+
+  } catch (err) {
+    setUser(null);
+  } finally {
+    setLoading(false);
+  }
+};
 
   // login function
   const login = (userData = null) => {
@@ -41,22 +43,19 @@ export default function AuthProvider({ children }) {
   };
 
   // logout function
-  const logout = async () => {
-    try {
-      await api.post(
-        "/logout",
-        {},
-        {
-          withCredentials: true,
-        }
-      );
-
-      setUser(null);
-
-    } catch (err) {
-      console.log(err);
-    }
-  };
+const logout = async () => {
+  try {
+    await api.post(
+      "/logout", 
+      {},
+      { withCredentials: true }
+    );
+  } catch (err) {
+    console.log("Logout API error:", err);
+  } finally {
+    setUser(null);
+  }
+};
 
   return (
     <AuthContext.Provider

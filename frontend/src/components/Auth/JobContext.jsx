@@ -1,6 +1,6 @@
-
 import { createContext, useContext, useReducer, useEffect } from 'react';
 import api from '../../utils/api';
+import { useAuth } from './AuthContext';
 
 const JobContext = createContext(null);
 
@@ -41,6 +41,14 @@ function jobReducer(state, action) {
     };
   }
 
+  if (action.type === 'CLEAR_JOBS') {
+    return {
+      ...state,
+      jobs: [],
+      loading: false
+    };
+  }
+
   if (action.type === 'SET_LOADING') {
     return {
       ...state,
@@ -52,13 +60,26 @@ function jobReducer(state, action) {
 }
 
 export function JobProvider({ children }) {
+
   const [state, dispatch] = useReducer(jobReducer, {
     jobs: [],
     loading: true
   });
 
+  const { user, loading: authLoading } =useAuth()
+
   useEffect(() => {
+
+    if (authLoading) return;
+
+    if (!user?.isAuthenticated) {
+      dispatch({ type: 'CLEAR_JOBS' });
+      return;
+    }
+
     const fetchJobs = async () => {
+      dispatch({ type: 'SET_LOADING', payload: true });
+
       try {
         const res = await api.get('job/alljob');
 
@@ -78,7 +99,8 @@ export function JobProvider({ children }) {
     };
 
     fetchJobs();
-  }, []);
+
+  }, [user, authLoading]);
 
   return (
     <JobContext.Provider value={{ ...state, dispatch }}>
