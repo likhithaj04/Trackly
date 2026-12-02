@@ -7,5 +7,4 @@ timeout: 30_000,
 });
 
 
-
 export default api;
