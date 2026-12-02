@@ -69,8 +69,6 @@ export default function Joblist() {
   const toggleRow = (id, value) =>
     setExpandedRows((prev) => ({ ...prev, [id]: value }));
 
-  /* ---------- Shared pieces (used by both table and card layouts) ---------- */
-
   const Summary = ({ job }) => {
     const words = job.summary ? job.summary.split(/\s+/) : [];
     const isLong = words.length > WORD_LIMIT;
@@ -139,7 +137,7 @@ export default function Joblist() {
   const DeleteButton = ({ job }) => (
     <button
       onClick={() => handleDelete(job._id)}
-      className="text-red-600 hover:text-red-800 hover:font-semibold cursor-pointer"
+      className="text-red-600 hover:text-red-800  cursor-pointer"
     >
       Delete
     </button>
@@ -149,16 +147,15 @@ export default function Joblist() {
     job.appliedAt ? new Date(job.appliedAt).toLocaleDateString() : "—";
 
   return (
-    <div className="p-3 sm:p-6">
-      <div className="max-w-9xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden">
-        {/* Header */}
-        <div className="bg-linear-to-r from-indigo-600 to-blue-500 p-4 sm:p-5">
+    <div className="p-3 sm:p-6 ">
+      <div className="max-w-9xl mx-auto bg-white shadow-xl rounded-2xl border border-black overflow-hidden">
+
+        <div className="bg-linear-to-r from-purple-600 to-blue-500 p-4 sm:p-5">
           <h1 className="text-xl sm:text-2xl font-semibold text-white">
             All Jobs
           </h1>
         </div>
 
-        {/* ===== Mobile / small tablet: cards (hidden from lg up) ===== */}
         <ul className="lg:hidden divide-y">
           {jobs.length === 0 && (
             <li className="p-6 text-center text-gray-500 text-sm">
@@ -196,7 +193,6 @@ export default function Joblist() {
           ))}
         </ul>
 
-        {/* ===== Desktop: table (shown from lg up) ===== */}
         <div className="hidden lg:block overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="bg-gray-100 text-gray-700 uppercase text-xs">
