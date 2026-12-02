@@ -1,4 +1,4 @@
-import React from "react";
+import {useState }from "react";
 import cat2 from "../assets/cat2.webm";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -10,6 +10,8 @@ import { useAuth } from "./Auth/AuthContext";
 import { toast } from "react-toastify";
 
 export default function Login({ onToggle }) {
+  const [loading, setLoading] = useState(false);
+
   const { login } = useAuth();
 
   const navigate = useNavigate();
@@ -37,13 +39,13 @@ export default function Login({ onToggle }) {
   });
 
   async function onsubmit(data) {
-    console.log("DATA BEFORE SEND:", data);
+  if (loading) return;
 
+  setLoading(true);
     try {
       const res = await api.post("/login", data);
       console.log(res.data);
 
-      // cookie already stored automatically
       login(res.data.user);
 
       toast.success("Logged in successfully");
@@ -56,6 +58,9 @@ export default function Login({ onToggle }) {
         "Login failed: " +
           (err.response?.data?.message || "Server error")
       );
+    }
+    finally{
+      setLoading(false)
     }
   }
 
@@ -106,16 +111,19 @@ export default function Login({ onToggle }) {
             </p>
           )}
         </div>
-
-        <div className="flex gap-3">
-          <button
-            type="submit"
-            className="border rounded-l bg-rose hover:bg-amber-900 hover:shadow-xs hover:ring-accent1 md:hover:scale-125 md:font-bold border-blackcream text-major2 shadow-xs shadow-rose py-1 px-2 cursor-pointer"
-          >
-            LogIn
-          </button>
-        </div>
-
+<div className="flex gap-3">
+  <button
+    type="submit"
+    disabled={loading}
+    className={`border rounded-l bg-rose border-blackcream text-major2 shadow-xs shadow-rose py-1 px-2
+      ${loading
+        ? "opacity-50 cursor-not-allowed"
+        : "cursor-pointer hover:bg-amber-900 hover:shadow-xs hover:ring-accent1 md:hover:scale-125 md:font-bold"
+      }`}
+  >
+    {loading ? "Logging in..." : "LogIn"}
+  </button>
+</div>
         <div className="flex">
           <p className="text-blackcream font-medium">
             Don't have an account?

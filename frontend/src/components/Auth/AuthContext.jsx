@@ -34,7 +34,6 @@ export default function AuthProvider({ children }) {
   }
 };
 
-  // login function
   const login = (userData = null) => {
     setUser({
       isAuthenticated: true,
