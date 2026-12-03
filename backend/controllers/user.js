@@ -26,6 +26,9 @@ exports.addUser = async (req, res) => {
     res.status(201).json({ message: "Account created", user: { id: user._id, uname: user.uname, email: user.email } });
 };
 
+
+
+
 exports.login=async(req,res)=>{
 
     const {uname,email,password}=req.validatedData;
@@ -43,11 +46,11 @@ const user = await User.findOne({
   ].filter(obj => Object.values(obj)[0])
 });
 
-if (!user) {
-  return res.json({
-    success: false,
-    message: "Invalid username/email or password"
-  });
+if (!user) {  
+  return res.status(401).json({
+  success: false,
+  message: "Invalid username/email or password"
+});
 }
 
       const isMatch=bcrypt.compare(password,user.password)
