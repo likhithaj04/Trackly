@@ -48,7 +48,7 @@ export default function Sidebar() {
              {user?.isAuthenticated ? (
 
           <button
-            className="px-4 py-1.5 border rounded-md hover:bg-gray-300 hover:cursor-pointer"
+            className="px-4 py-1.5 border  border-white text-white rounded-md hover:bg-gray-300 hover:cursor-pointer"
             onClick={handleLogout}
           >
             Logout
