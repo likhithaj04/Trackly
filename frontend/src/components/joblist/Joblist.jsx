@@ -3,6 +3,7 @@ import api from "../../utils/api";
 import { FaFileAlt } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { useJobs } from "../Auth/JobContext";
+import { useAuth } from "../Auth/AuthContext";
 
 const STATUS_OPTIONS = [
   { value: "applied", label: "Applied" },
@@ -26,6 +27,7 @@ const statusStyles = {
 const WORD_LIMIT = 20;
 
 export default function Joblist() {
+  const {user}=useAuth()
   const [selectedResume, setSelectedResume] = useState(null);
   const [expandedRows, setExpandedRows] = useState({});
   const { jobs, dispatch } = useJobs();
@@ -150,8 +152,8 @@ export default function Joblist() {
     <div className="p-3 sm:p-6 ">
       <div className="max-w-9xl mx-auto bg-white shadow-xl rounded-2xl border border-black overflow-hidden">
 
-        <div className="bg-linear-to-r from-purple-600 to-blue-500 p-4 sm:p-5">
-          <h1 className="text-xl sm:text-2xl font-semibold text-white">
+        <div className="bg-linear-to-r from-purple-400 via-blue-300 to-blue-950 p-4 sm:p-5">
+          <h1 className="text-xl sm:text-2xl font-semibold text-black">
             All Jobs
           </h1>
         </div>

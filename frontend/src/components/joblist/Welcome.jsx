@@ -8,7 +8,7 @@ function Welcome() {
     <div className="flex h-screen flex-col overflow-hidden">
       <div className="flex min-h-0 flex-1 ">
         <Sidebar />
-        <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-tr-4xl rounded-br-4xl">
+        <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
           <Outlet />
         </div>
       </div>

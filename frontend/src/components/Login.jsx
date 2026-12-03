@@ -75,17 +75,18 @@ export default function Login({ onToggle }) {
             htmlFor="username"
             className="w-20 md:w-24 text-rose-950 md:text-xl font-medium"
           >
-            Username
+            Username 
           </label>
 
           <input
             type="text"
             {...register("uname")}
+            placeholder="Enter email or username...."
             className="border border-periwinkle md:py-1 md:px-3"
           />
 
           {errors.uname && (
-            <p className="text-red-500 text-sm">
+            <p className="text-red-200 text-sm">
               {errors.uname.message}
             </p>
           )}
@@ -101,12 +102,13 @@ export default function Login({ onToggle }) {
 
           <input
             type="password"
+            placeholder="Enter password..."
             className="border border-periwinkle md:py-1 md:px-3"
             {...register("password")}
           />
 
           {errors.password && (
-            <p className="text-red-500 text-sm">
+            <p className="text-red-200 text-sm">
               {errors.password.message}
             </p>
           )}

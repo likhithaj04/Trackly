@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import api from "../../utils/api";
 import { toast } from "react-toastify";
 import { useJobs } from "../Auth/JobContext";
+import bgImage from "../../assets/overlay.jpg"; // <-- change to your actual file name/path
 
 const inputClass =
   "w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 " +
@@ -12,7 +13,7 @@ function AddJob() {
   const textareaRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [fileName, setFileName] = useState("");
-const {dispatch}=useJobs()
+  const { dispatch } = useJobs();
 
   const handleInput = () => {
     const el = textareaRef.current;
@@ -20,51 +21,59 @@ const {dispatch}=useJobs()
     el.style.height = el.scrollHeight + "px";
   };
 
+  async function handleSubmit(e) {
+    e.preventDefault();
 
-async function handleSubmit(e) {
-  e.preventDefault();
+    const form = e.currentTarget;
+    setLoading(true);
 
-  const form = e.currentTarget;
-  setLoading(true);
+    try {
+      const formData = new FormData(form);
 
-  try {
-    const formData = new FormData(form);
+      const res = await api.post("/job/jobdata", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
 
-    const res = await api.post("/job/jobdata", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
+      dispatch({
+        type: "ADD_JOB",
+        payload: res.data.data,
+      });
 
-    dispatch({
-      type: "ADD_JOB",
-      payload: res.data.data
-    });
+      toast.success("Job added");
 
-    toast.success("Job added");
+      form.reset();
+      setFileName("");
 
-    form.reset();
-    setFileName("");
-
-    if (textareaRef.current) {
-      textareaRef.current.style.height = "auto";
+      if (textareaRef.current) {
+        textareaRef.current.style.height = "auto";
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Unable to add job");
+    } finally {
+      setLoading(false);
     }
-
-  } catch (err) {
-    console.error(err);
-    toast.error("Unable to add job");
-  } finally {
-    setLoading(false);
   }
-}
 
   return (
-<div className="h-full w-full overflow-hidden bg-pink-100 p-3 sm:p-4 flex">
-  <div className="m-auto w-full max-w-lg max-h-full overflow-y-auto rounded-2xl border border-gray-200 bg-mauve-500 p-5 shadow-lg sm:p-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-    <h2 className="mb-1 text-center text-2xl font-semibold text-gray-900">
-      Add job details
-    </h2>
-    <p className="mb-6 text-center text-sm text-white sm:mb-8">
-      Save a job and attach the resume you want to use for it.
-    </p>
+    <div className="relative h-full w-full overflow-hidden bg-pink-100 p-3 sm:p-4 flex">
+      {/* Background image layer */}
+      <img
+        src={bgImage}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover opacity-20"
+      />
+
+      {/* Form card sits above the image */}
+      <div className="relative z-10 m-auto w-full max-w-lg max-h-full overflow-y-auto rounded-2xl border border-gray-200 bg-mauve-600 p-5 shadow-lg sm:p-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <h2 className="mb-1 text-center text-2xl font-semibold text-gray-900">
+          Add job details
+        </h2>
+        <p className="mb-6 text-center text-sm text-white sm:mb-8">
+          Save a job and attach the resume you want to use for it.
+        </p>
+
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div className="flex flex-col gap-1.5 text-white">
             <label htmlFor="company" className="text-sm font-medium text-white">
