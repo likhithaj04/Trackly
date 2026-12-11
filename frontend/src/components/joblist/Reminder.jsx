@@ -46,7 +46,7 @@ export default function Reminder() {
     Math.round((startOfDay(date) - startOfDay(new Date())) / 86400000);
 
   return (
-    <div className="p-3 sm:p-4 md:p-6">
+    <div className="p-3 sm:p-4 md:p-6 pt-10">
       <div className="rounded-xl bg-white p-4 shadow-xl sm:rounded-2xl sm:p-6">
         <h1 className="mb-4 text-xl font-bold text-gray-800 sm:mb-6 sm:text-2xl">
           Upcoming Reminders

@@ -67,15 +67,15 @@ export default function Signin({ onToggle }) {
 
   return (
    
-    <div
-      className="
-        w-full max-w-sm sm:max-w-md md:max-w-4xl mx-auto
-        p-4 sm:p-6
-        flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8
-        border border-red rounded-xl bg-rose2
-        ring-periwinkle shadow-xl shadow-dusty
-      "
-    >
+   <div   className="
+    w-full max-w-sm sm:max-w-md md:max-w-4xl mx-auto
+    my-6 sm:my-10
+    p-4 sm:p-6
+    flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8
+    border border-red rounded-xl bg-rose2
+    ring-periwinkle shadow-xl shadow-dusty
+  "
+>
       <form
         className="w-full md:flex-1 flex flex-col gap-4 md:gap-7"
         onSubmit={handleSubmit(onsubmit)}
@@ -101,7 +101,7 @@ export default function Signin({ onToggle }) {
           </div>
         </div>
 
-=        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
+    <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
           <label htmlFor="email" className={labelClass}>
             Email
           </label>
