@@ -32,7 +32,8 @@ function App() {
       <Route path="/login" element={<Home />} />
 
       {/* Main application with Sidebar */}
-      <Route path="/app" element={<Welcome />}>
+      {/* <Route path="/app" element={<Welcome />}> */}
+      <Route path="/app" element={<Layout />}>
 
         <Route index element={<Navigate to="addJob" replace />} />
 
