@@ -69,7 +69,7 @@ export default function Signin({ onToggle }) {
    
    <div   className="
     w-full max-w-sm sm:max-w-md md:max-w-4xl mx-auto
-    my-6 sm:my-10
+    my-10 sm:my-10
     p-4 sm:p-6
     flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8
     border border-red rounded-xl bg-rose2
