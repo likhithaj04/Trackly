@@ -149,7 +149,7 @@ export default function Joblist() {
     job.appliedAt ? new Date(job.appliedAt).toLocaleDateString() : "—";
 
   return (
-    <div className="p-3 sm:p-6 ">
+    <div className="p-3 pt-15 sm:p-6 ">
       <div className="max-w-9xl mx-auto bg-white shadow-xl rounded-2xl border border-black overflow-hidden">
 
         <div className="bg-linear-to-r from-purple-400 via-blue-300 to-blue-950 p-4 sm:p-5">
@@ -270,7 +270,6 @@ export default function Joblist() {
               </button>
             </div>
 
-            {/* flex-1 + min-h-0 fills the remaining height, no calc() needed */}
             <iframe
               src={selectedResume}
               className="flex-1 min-h-0 w-full"

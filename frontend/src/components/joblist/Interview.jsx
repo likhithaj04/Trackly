@@ -108,7 +108,6 @@ export default function Interview() {
     getInterviews();
   }, []);
 
-  // on small screens the insights panel sits below the list, so bring it into view
   const scrollToInsights = () => {
     requestAnimationFrame(() =>
       insightRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -116,7 +115,6 @@ export default function Interview() {
   };
 
   const handleInsights = async (job) => {
-    // use the saved insight if we already have it
     const cachedInsight = insightCache.current.get(job._id);
 
     if (cachedInsight) {
@@ -158,7 +156,7 @@ export default function Interview() {
   );
 
   return (
-    <div className="min-h-full bg-linear-to-br from-purple-100 via-purple-50 to-slate-300 p-3 sm:p-4 md:p-6">
+    <div className="min-h-full bg-linear-to-br from-purple-100 via-purple-50 to-slate-300 p-3 pt-15 sm:p-4 md:p-6">
       <h1 className="text-lg sm:text-xl font-semibold text-slate-900">
         Interviews
       </h1>
@@ -167,7 +165,6 @@ export default function Interview() {
       </p>
 
       <div className="bg-white border border-purple-300 rounded-2xl overflow-hidden">
-        {/* ===== Mobile / small tablet: cards (hidden from lg up) ===== */}
         <ul className="lg:hidden divide-y divide-slate-100">
           {interviewData.length === 0 && (
             <li className="px-4 py-8 text-center text-slate-500 text-sm">

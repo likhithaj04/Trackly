@@ -1,7 +1,5 @@
 import { useEffect,useMemo, useState } from 'react'
 import Stats from './Stats'
-import api from '../../utils/api'
-import { PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
 import { useJobs } from "../Auth/JobContext";
 import CalendarWidget from './CalenderWidget';
 import ReportPreview from './ReportPreview';
@@ -45,7 +43,7 @@ const colors=["#106A52","#A7C1DC","#868CFD","#FFADC6","#df0901"]
   if (loading) return <p className="p-6">Loading...</p>;
 
 return (
-  <div className="h-full overflow-y-auto xl:overflow-hidden bg-linear-to-br from-purple-200 via-purple-100 to-gray-800 text-slate-900 p-3 sm:p-6 lg:px-8 lg:py-6 flex flex-col">
+  <div className="h-full overflow-y-auto xl:overflow-hidden bg-linear-to-br from-purple-200 via-purple-100 to-gray-800 text-slate-900 p-3 pt-10  sm:p-6 lg:px-8 lg:py-6 flex flex-col">
     <h1 className="text-2xl sm:text-3xl font-bold mb-4 shrink-0">Dashboard</h1>
 
     <div className="flex flex-col gap-3 xl:flex-1 xl:min-h-0">

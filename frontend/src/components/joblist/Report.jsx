@@ -12,7 +12,6 @@ import { toast } from "react-toastify";
 
 let reportCache = null;
 
-// lines that start a new section in the report
 const headings = [
   "Total Applications",
   "Status Breakdown",
@@ -48,7 +47,7 @@ export default function Report() {
 
   if (loading) {
     return (
-      <div className="min-h-full flex flex-col items-center justify-center p-6 text-center bg-linear-to-br from-purple-100 via-purple-50 to-slate-300">
+      <div className="min-h-full flex flex-col pt-30 items-center justify-center p-6 text-center bg-linear-to-br from-purple-100 via-purple-50 to-slate-300">
         <div className="w-10 h-10 border-4 border-purple-200 border-t-indigo-900 rounded-full animate-spin"></div>
         <p className="mt-4 text-slate-600">Generating report...</p>
       </div>
@@ -56,29 +55,27 @@ export default function Report() {
   }
 
   return (
-    <div className="min-h-full bg-linear-to-br from-purple-100 via-purple-50 to-slate-300 p-3 sm:p-4 md:p-6">
-      <h1 className="text-lg sm:text-xl font-semibold text-slate-900">
-        Weekly career report
-      </h1>
-      <p className="text-slate-500 text-sm mb-4 sm:mb-5">
-        Your job tracking summary for this week.
-      </p>
+  <div className="h-full overflow-y-auto bg-linear-to-br from-purple-100 via-purple-50 to-slate-300 p-3 pt-16 sm:p-4 sm:pt-16 md:p-6">
+    <h1 className="text-lg sm:text-xl font-semibold text-slate-900">
+      Weekly career report
+    </h1>
+    <p className="text-slate-500 text-sm mb-4 sm:mb-5">
+      Your job tracking summary for this week.
+    </p>
 
-      {report ? (
-        // one column on phones and tablets, two on wide screens
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4 items-start">
-          {getSections(report).map(showSection)}
-        </div>
-      ) : (
-        <div className="bg-white border border-purple-300 rounded-2xl p-6 text-slate-500">
-          No report found.
-        </div>
-      )}
-    </div>
-  );
+    {report ? (
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4 items-start pb-4">
+        {getSections(report).map(showSection)}
+      </div>
+    ) : (
+      <div className="bg-white border border-purple-300 rounded-2xl p-6 text-slate-500">
+        {error || "No report found."}
+      </div>
+    )}
+  </div>
+);
 }
 
-// split the report text into sections, one for each heading
 function getSections(text) {
   const lines = text
     .split("\n")
@@ -97,7 +94,6 @@ function getSections(text) {
     const isHeading = headings.some((h) => line.includes(h));
 
     if (isHeading) {
-      // save the previous section if it has anything in it
       if (current.title || current.lines.length > 0) {
         sections.push(current);
       }
@@ -133,7 +129,6 @@ function showSection(section, index) {
 }
 
 function showLine(line, index) {
-  // table row like | Applied | 3 |
   if (line.includes("|")) {
     const parts = line
       .split("|")
@@ -160,7 +155,6 @@ function showLine(line, index) {
     );
   }
 
-  // bullet point
   if (line.trim().startsWith("-") || line.trim().startsWith("*")) {
     return (
       <div key={index} className="flex gap-3 items-start">
@@ -172,7 +166,6 @@ function showLine(line, index) {
     );
   }
 
-  // normal text
   return (
     <p
       key={index}

@@ -13,7 +13,6 @@ export default function Layout() {
 
   return (
     <div className="flex h-dvh w-full overflow-hidden">
-      {/* "=" button, mobile only */}
       {!open && (
         <button
           type="button"
@@ -34,7 +33,6 @@ export default function Layout() {
         </button>
       )}
 
-      {/* Backdrop, mobile only */}
       {open && (
         <div
           className="fixed inset-0 z-40 bg-black/40 md:hidden"
@@ -42,7 +40,6 @@ export default function Layout() {
         />
       )}
 
-      {/* Sidebar: hidden on mobile unless open, always shown on md+ */}
       <aside
         className={`${
           open ? "fixed inset-y-0 left-0 z-50 block" : "hidden"
@@ -51,7 +48,7 @@ export default function Layout() {
         <Sidebar onNavigate={() => setOpen(false)} />
       </aside>
 
-      <main className="h-full min-w-0 flex-1 overflow-hidden">
+      <main className="h-full min-w-0 flex-1 overflow-hidden ">
         <Outlet />
       </main>
     </div>

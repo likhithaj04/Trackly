@@ -1,4 +1,4 @@
-import {useState }from "react";
+import { useState } from "react";
 import cat2 from "../assets/cat2.webm";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -6,29 +6,26 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import api from "../utils/api";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./Auth/AuthContext";
-
 import { toast } from "react-toastify";
+
+const formSchema = z.object({
+  uname: z
+    .string({ required_error: "Name is required" })
+    .trim()
+    .min(3, { message: "Name must have at least 3 characters" })
+    .max(250, { message: "Maximum characters exceeded" }),
+
+  password: z
+    .string({ required_error: "Password is required" })
+    .trim()
+    .min(8, { message: "Minimum 8 characters required" })
+    .max(25, { message: "Maximum 25 characters only" }),
+});
 
 export default function Login({ onToggle }) {
   const [loading, setLoading] = useState(false);
-
   const { login } = useAuth();
-
   const navigate = useNavigate();
-
-  const formSchema = z.object({
-    uname: z
-      .string({ required_error: "Name is required" })
-      .trim()
-      .min(3, { message: "Name must have atleast 3 characters" })
-      .max(250, { message: "Maximum characters exceeded" }),
-
-    password: z
-      .string({ required_error: "Password is required" })
-      .trim()
-      .min(8, { message: "Minimum 8 characters required" })
-      .max(25, { message: "Maximum 25 characters only" }),
-  });
 
   const {
     register,
@@ -39,115 +36,127 @@ export default function Login({ onToggle }) {
   });
 
   async function onsubmit(data) {
-  if (loading) return;
+    if (loading) return;
+    setLoading(true);
 
-  setLoading(true);
     try {
       const res = await api.post("/login", data);
-      console.log(res.data);
-
       login(res.data.user);
-
       toast.success("Logged in successfully");
-
       navigate("/app/addjob");
     } catch (err) {
       console.error(err);
-
       toast.error(
-        "Login failed: " +
-          (err.response?.data?.message || "Server error")
+        "Login failed: " + (err.response?.data?.message || "Server error")
       );
-    }
-    finally{
-      setLoading(false)
+    } finally {
+      setLoading(false);
     }
   }
 
   return (
-    <div className="md:w-160 w-auto md:p-6 h-90 md:h-120 border border-rose2 rounded-xl flex flex-row md:gap-5 items-center bg-periwinkle2 ring-2 ring-periwinkle shadow-xl shadow-dusty">
+  
+    <div
+      className="
+        w-full max-w-sm sm:max-w-md md:max-w-3xl mx-auto
+        p-4 sm:p-6
+        flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8
+        border border-rose2 rounded-xl bg-periwinkle2
+        ring-2 ring-periwinkle shadow-xl shadow-dusty
+      "
+    >
       <form
-        className="flex flex-col items-center justify-center p-2 md:p-5 gap-3 md:gap-10"
+        className="w-full md:flex-1 flex flex-col gap-5 md:gap-8"
         onSubmit={handleSubmit(onsubmit)}
+        noValidate
       >
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
           <label
-            htmlFor="username"
-            className="w-20 md:w-24 text-rose-950 md:text-xl font-medium"
+            htmlFor="uname"
+            className="sm:w-24 sm:pt-1 text-rose-950 font-medium text-base md:text-xl"
           >
-            Username 
+            Username
           </label>
 
-          <input
-            type="text"
-            {...register("uname")}
-            placeholder="Enter email or username...."
-            className="border border-periwinkle md:py-1 md:px-3"
-          />
-
-          {errors.uname && (
-            <p className="text-red-200 text-sm">
-              {errors.uname.message}
-            </p>
-          )}
+          <div className="flex-1 min-w-0">
+            <input
+              id="uname"
+              type="text"
+              autoComplete="username"
+              {...register("uname")}
+              placeholder="Enter email or username..."
+              className="w-full border border-periwinkle bg-white/70 px-3 py-1.5 rounded"
+            />
+            {errors.uname && (
+              <p className="mt-1 text-red-700 text-sm" role="alert">
+                {errors.uname.message}
+              </p>
+            )}
+          </div>
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
           <label
             htmlFor="password"
-            className="w-20 md:w-24 text-rose-950 font-medium md:text-xl"
+            className="sm:w-24 sm:pt-1 text-rose-950 font-medium text-base md:text-xl"
           >
             Password
           </label>
 
-          <input
-            type="password"
-            placeholder="Enter password..."
-            className="border border-periwinkle md:py-1 md:px-3"
-            {...register("password")}
-          />
+          <div className="flex-1 min-w-0">
+            <input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Enter password..."
+              {...register("password")}
+              className="w-full border border-periwinkle bg-white/70 px-3 py-1.5 rounded"
+            />
+            {errors.password && (
+              <p className="mt-1 text-red-700 text-sm" role="alert">
+                {errors.password.message}
+              </p>
+            )}
+          </div>
+        </div>
 
-          {errors.password && (
-            <p className="text-red-200 text-sm">
-              {errors.password.message}
-            </p>
-          )}
+        <div className="flex sm:pl-27">
+          <button
+            type="submit"
+            disabled={loading}
+            className={`w-full sm:w-auto border rounded bg-rose border-blackcream text-major2 shadow-xs shadow-rose py-2 px-6 transition
+              ${
+                loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : "cursor-pointer hover:bg-amber-900 hover:ring-accent1 md:hover:scale-110 md:font-bold"
+              }`}
+          >
+            {loading ? "Logging in..." : "LogIn"}
+          </button>
         </div>
-<div className="flex gap-3">
-  <button
-    type="submit"
-    disabled={loading}
-    className={`border rounded-l bg-rose border-blackcream text-major2 shadow-xs shadow-rose py-1 px-2
-      ${loading
-        ? "opacity-50 cursor-not-allowed"
-        : "cursor-pointer hover:bg-amber-900 hover:shadow-xs hover:ring-accent1 md:hover:scale-125 md:font-bold"
-      }`}
-  >
-    {loading ? "Logging in..." : "LogIn"}
-  </button>
-</div>
-        <div className="flex">
-          <p className="text-blackcream font-medium">
-            Don't have an account?
-            <span
-              className="cursor-pointer font-bold text-lavender2 hover:shadow-xs md:hover:scale-125 ml-1"
-              onClick={onToggle}
-            >
-              SignIn
-            </span>
-          </p>
-        </div>
+
+        <p className="text-blackcream font-medium text-sm sm:text-base">
+          Don't have an account?
+          <button
+            type="button"
+            onClick={onToggle}
+            className="cursor-pointer font-bold text-lavender2 ml-1 md:hover:scale-110 inline-block transition"
+          >
+            SignIn
+          </button>
+        </p>
       </form>
 
-      <div>
+      <div className="shrink-0 flex justify-center">
         <video
           src={cat2}
-          type="video/webm"
           autoPlay
           loop
           muted
-          className="w-30 h-30 md:w-90 md:h-90"
-        ></video>
+          playsInline
+          aria-hidden="true"
+          className="w-28 h-28 sm:w-36 sm:h-36 md:w-72 md:h-72 lg:w-80 lg:h-80 object-contain"
+        />
       </div>
     </div>
   );

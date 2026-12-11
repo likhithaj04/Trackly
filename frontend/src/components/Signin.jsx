@@ -1,154 +1,185 @@
-import React from 'react'
-import cat from '../assets/cat.webm'
-import {useForm} from 'react-hook-form'
-import {z} from 'zod'
-import {zodResolver} from '@hookform/resolvers/zod'
-import api from '../utils/api'
-import { useAuth } from './Auth/AuthContext'
-import { useNavigate } from 'react-router-dom'
+import { useState } from "react";
+import cat from "../assets/cat.webm";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import api from "../utils/api";
+import { useAuth } from "./Auth/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
-function Signin({onToggle}) {
-  const navigate=useNavigate()
-  const {login}=useAuth()
-  const formSchema=z.object({
-      uname:z.string({required_error:"Name is required"}).trim()
-            .min(3,{message:"Name must have atleat 3 charecters"})
-            .max(250,{message:"Maximum charecters exceded"}),
-  
-      email:z.string({required_error:"Email is required"}).trim()
-             .email({message:"invalid Email Address"})
-             .max(255)
-                 .transform(val => val.toLowerCase()),
-  
-      password:z.string({required_error:"password is required"}).trim()
-              .min(8,{message:"minimum 8 charecters required"})
-              .max(25,{message:"maximum 25 charects only"}),
+const formSchema = z.object({
+  uname: z
+    .string({ required_error: "Name is required" })
+    .trim()
+    .min(3, { message: "Name must have at least 3 characters" })
+    .max(250, { message: "Maximum characters exceeded" }),
 
-    //  skills:z.string({required_error:" skills is required"}).trim(),
-    //            projects:z.string({required_error:" projects is required"}).trim()
+  email: z
+    .string({ required_error: "Email is required" })
+    .trim()
+    .email({ message: "Invalid email address" })
+    .max(255)
+    .transform((val) => val.toLowerCase()),
 
-  })
+  password: z
+    .string({ required_error: "Password is required" })
+    .trim()
+    .min(8, { message: "Minimum 8 characters required" })
+    .max(25, { message: "Maximum 25 characters only" }),
+});
 
-    const {
-      register,
-      handleSubmit,
-      formState:{errors}
-    }=useForm({resolver:zodResolver(formSchema)});
+const inputClass =
+  "w-full border border-blackcream bg-white/70 px-3 py-1.5 rounded";
+const labelClass =
+  "sm:w-24 sm:pt-1 text-rose font-medium text-base md:text-xl";
+const errorClass = "mt-1 text-red-700 text-sm";
 
- 
+export default function Signin({ onToggle }) {
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ resolver: zodResolver(formSchema) });
+
   async function onsubmit(data) {
-    console.log("DATA BEFORE SEND:", data);
+    if (loading) return;
+    setLoading(true);
 
     try {
       const res = await api.post("/adduser", data);
-
-      console.log(res.data);
-
-      // cookie already stored automatically
       login(res.data.user);
-
-      // alert("Check your mail for verification");
-
+      toast.success("Account created");
       navigate("/app/addjob");
     } catch (err) {
       console.error(err);
-
-      alert(
-        "Login failed: " +
-          (err.response?.data?.message || "Server error")
+      toast.error(
+        "Sign up failed: " + (err.response?.data?.message || "Server error")
       );
+    } finally {
+      setLoading(false);
     }
   }
-  
+
   return (
-    <div className='md:w-190 w-auto md:p-6  h-110 md:h-160 border border-red rounded-xl flex flex-row md:gap-5 items-center bg-rose2  ring-periwinkle shadow-xl shadow-dusty'>
-       
-       <form className='flex flex-col items-center justify-center p-2 md:p-5 gap-3 md:gap-10' onSubmit={handleSubmit(onsubmit)}>
-        
-         <div className='flex  gap-3'>
-        <label htmlFor='username' className='w-20 md:w-24 text-rose  md:text-xl font-medium'>Username</label>
-        <input type='text' 
-        {...register('uname')}
-        className='border border-blackcream  md:py-1 md:px-3'>
-        </input>
-                  {errors.uname && <p className='text-black'>{errors.uname.message}</p>}
-
-      </div>
-       
-       <div  className='flex  gap-3'>
-        <label htmlFor='email' 
-        className='w-20 md:w-24  text-rose font-medium md:text-xl '>Email</label>
-        <input type='text' className='border border-blackcream  md:py-1 md:px-3 '
-         {...register('email')}
-        >    
-</input>
-       {errors.email && <p>{errors.email.message}</p>}
-
-      </div>
-      
-       <div className='flex gap-3'>
-        <label htmlFor='password'  
-        
-        className='w-20  md:w-24  text-rose font-medium md:text-xl'>Password</label>
-        <input type='password' 
-        name='password' id='password'
-        className='border border-blackcream  md:py-1 md:px-3'        
-        {...register('password')}>           
-      </input>
-             {errors.password && <p>{errors.password.message}</p>}
-
-      </div>
-      
-      {/* <div className='flex gap-3'>
-        <label htmlFor='skills'  
-        
-        className='w-20  md:w-24  text-rose font-medium md:text-xl'>Skills</label>
-        <input type='skills' 
-        name='skills' id='skills'
-        className='border border-blackcream  md:py-4 md:px-3'        
-        {...register('skills')}>           
-      </input>
-             {errors.skills && <p>{errors.skills.message}</p>}
-
-      </div>
-
-        <div className='flex gap-3'>
-        <label htmlFor='skills'  
-        
-        className='w-20  md:w-24  text-rose font-medium md:text-xl'>Projects</label>
-        <input type='projects' 
-        name='projects' id='projects'
-        className='border border-blackcream  md:py-1 md:px-3'        
-        {...register('projects')}>           
-      </input>
-             {errors.projects && <p>{errors.projects.message}</p>}
-
-      </div> */}
-
-      <div className='flex gap-3'>
-        <button name='btn-signup' 
-        type='submit'
-        className='border rounded-l bg-primary hover:bg-major2 hover:shadow-xs hover:ring-accent1 md:hover:scale-125 md:font-bold border-blackcream text-blackcream shadow-xs shadow-rose py-1 px-2 cursor-pointer' >
-          SignIn
-          </button>
-          
-      </div>
-
-        <div className='flex'>
-            <p className='text-blackcream  font-medium'> Already have an account <span className="cursor-pointer font-bold text-rose-400 ml-1" onClick={onToggle}>LogIn</span></p>
-
+   
+    <div
+      className="
+        w-full max-w-sm sm:max-w-md md:max-w-4xl mx-auto
+        p-4 sm:p-6
+        flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8
+        border border-red rounded-xl bg-rose2
+        ring-periwinkle shadow-xl shadow-dusty
+      "
+    >
+      <form
+        className="w-full md:flex-1 flex flex-col gap-4 md:gap-7"
+        onSubmit={handleSubmit(onsubmit)}
+        noValidate
+      >
+        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
+          <label htmlFor="uname" className={labelClass}>
+            Username
+          </label>
+          <div className="flex-1 min-w-0">
+            <input
+              id="uname"
+              type="text"
+              autoComplete="username"
+              className={inputClass}
+              {...register("uname")}
+            />
+            {errors.uname && (
+              <p className={errorClass} role="alert">
+                {errors.uname.message}
+              </p>
+            )}
           </div>
+        </div>
 
-       </form>
-     <div className=''>
-      <video src={cat} type='video/webm' autoPlay loop
-    muted
-     className=' w-30 h-30 md:w-90 md:h-90'></video>
-     </div>
-    
+=        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
+          <label htmlFor="email" className={labelClass}>
+            Email
+          </label>
+          <div className="flex-1 min-w-0">
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              className={inputClass}
+              {...register("email")}
+            />
+            {errors.email && (
+              <p className={errorClass} role="alert">
+                {errors.email.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
+          <label htmlFor="password" className={labelClass}>
+            Password
+          </label>
+          <div className="flex-1 min-w-0">
+            <input
+              id="password"
+              type="password"
+              autoComplete="new-password"
+              className={inputClass}
+              {...register("password")}
+            />
+            {errors.password && (
+              <p className={errorClass} role="alert">
+                {errors.password.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex sm:pl-27">
+          <button
+            type="submit"
+            name="btn-signup"
+            disabled={loading}
+            className={`w-full sm:w-auto border rounded bg-primary border-blackcream text-blackcream shadow-xs shadow-rose py-2 px-6 transition
+              ${
+                loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : "cursor-pointer hover:bg-major2 hover:ring-accent1 md:hover:scale-110 md:font-bold"
+              }`}
+          >
+            {loading ? "Signing in..." : "SignIn"}
+          </button>
+        </div>
+
+        <p className="text-blackcream font-medium text-sm sm:text-base">
+          Already have an account?
+          <button
+            type="button"
+            onClick={onToggle}
+            className="cursor-pointer font-bold text-rose-400 ml-1 md:hover:scale-110 inline-block transition"
+          >
+            LogIn
+          </button>
+        </p>
+      </form>
+
+      <div className="shrink-0 flex justify-center">
+        <video
+          src={cat}
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+          className="w-28 h-28 sm:w-36 sm:h-36 md:w-72 md:h-72 lg:w-80 lg:h-80 object-contain"
+        />
+      </div>
     </div>
-  
-  )
+  );
 }
-
-export default Signin
